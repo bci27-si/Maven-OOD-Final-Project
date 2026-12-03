@@ -1,31 +1,24 @@
 package UiTempProject;
 
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 
 public class UiTemp extends Application {
 
-    /// ***** proposed plan; *****
-    /// use decorator.
-    ///     - canvas is the parent class everything looks up to,
-    ///
-    /// ===========
-    /// then using child classes work with adding certain parts to it.
-    /// - buttons, and slider in one class
-    /// - utensil logic called from a utensilUi class
-    /// - errors related to actions
-    /// - etc
-
     @Override
-    public void start(Stage stage) throws Exception {
+    public void start(Stage stage) {
         //stage is the windwow
         stage.setTitle("PAD APP");
         stage.setResizable(true);
+        PadTemplate GPad = new GridPad();
+        PadTemplate SPad = new SketchPad();
 
+        GPad.displayBackground();
+        SPad.displayBackground();
+
+
+        stage.setScene(GPad.scene);
+        stage.setScene(SPad.scene);
 
         stage.setOnCloseRequest(e -> {
             System.out.println("missing logic for closing the window");
@@ -36,7 +29,7 @@ public class UiTemp extends Application {
 
 
 }
-//FIXME move this logic when tested for function
+
 /*
         public Boolean activeLayer() {
 

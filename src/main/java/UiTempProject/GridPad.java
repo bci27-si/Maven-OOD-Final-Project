@@ -1,5 +1,7 @@
 package UiTempProject;
 
+import javafx.scene.paint.Color;
+
 public class GridPad extends PadTemplate {
 
     // Uses the Template classes to create the ui elements
@@ -8,12 +10,14 @@ public class GridPad extends PadTemplate {
     @Override
     public void setPadWidth() {
         // sets the canvas width
+        padHeight = 1000;
 
     }
 
     @Override
     public void setPadHeight() {
         // sets the canvas height
+        padWidth = 900;
 
     }
 
@@ -26,7 +30,7 @@ public class GridPad extends PadTemplate {
     public void createCanvas() {
         super.createCanvas();
         // add grid overlay for the canvas
-
+        gc.setFill(Color.AQUA);
 
 
     }

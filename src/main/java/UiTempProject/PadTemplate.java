@@ -7,8 +7,9 @@ import javafx.scene.layout.Pane;
 
 public abstract class PadTemplate {
 
-    private int padWidth;
-    private int padHeight;
+    // greate place to pracatice- changed to protected from private
+    protected int padWidth;
+    protected int padHeight;
 
     // type of canvas
 
@@ -32,22 +33,13 @@ public abstract class PadTemplate {
     GraphicsContext gc = canvas.getGraphicsContext2D();
 
     public void createCanvas(){
+
+        canvas.setWidth(padWidth);
+        canvas.setHeight(padHeight);
         root.getChildren().add(canvas);
 
-/*
-
-        canvas.setOnMousePressed(e -> {
-            gc.beginPath();
-            gc.moveTo(e.getX(), e.getY());
-            gc.stroke();
-        });
-
-        canvas.setOnMouseDragged(e -> {
-            gc.lineTo(e.getX(), e.getY());
-            gc.stroke();
-        });
- */
     }
+
     public void applyToolbar(){
         // create a toolbar object
         //MyToolbar bar = new MyToolbar();
@@ -70,12 +62,7 @@ public abstract class PadTemplate {
             gc.stroke();
         });
 
-
     }
-    // Below setup the boolean getters and setters
-
-    //=========================
-
 }
 /*
 
@@ -84,19 +71,13 @@ public abstract class PadTemplate {
     private int bg;
     //private int fg;
 
-
     private boolean hasGrid;
     private boolean hasLines;
-
 
     boolean hasGridSnap;
     // invisible snap points if the visual grid is not visible
 
-
-
     public void gridSnap(int snap){
-
-
 
         if(!hasGridSnap){
             // sets snapping logic for invisible grid
@@ -109,6 +90,5 @@ public abstract class PadTemplate {
         // can update later based on screensize
         //return 100;
     }
-
 
  */
