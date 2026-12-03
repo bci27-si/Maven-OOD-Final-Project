@@ -1,21 +1,25 @@
+package UiTempProject;
+
 import javafx.scene.canvas.GraphicsContext;
 
-public class PadTemplate {
-
-    private boolean hasGrid;
-    private boolean hasLines;
-
-    boolean hasGridSnap;
-    // invisible snap points if the visual grid is not visible
-
-    private int bg;
-    //private int fg;
+public abstract class PadTemplate {
 
     private int padWidth;
     private int padHeight;
 
-    private static String pad;
     // type of canvas
+
+    // template method
+    public void displayBackground() {
+        createCanvas();
+        setPadWidth();
+        setPadHeight();
+
+    }
+
+    public abstract void setPadWidth();
+    public abstract void setPadHeight();
+
 
 
     /*
@@ -63,6 +67,27 @@ public class PadTemplate {
         //bar.
 
     }
+    // Below setup the boolean getters and setters
+
+    //=========================
+
+}
+/*
+
+    //private static String pad;
+
+    private int bg;
+    //private int fg;
+
+
+    private boolean hasGrid;
+    private boolean hasLines;
+
+
+    boolean hasGridSnap;
+    // invisible snap points if the visual grid is not visible
+
+
 
     public void gridSnap(int snap){
 
@@ -80,8 +105,5 @@ public class PadTemplate {
         //return 100;
     }
 
-    // Below setup the boolean getters and setters
 
-    //=========================
-
-}
+ */
