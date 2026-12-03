@@ -1,9 +1,9 @@
 package UiTempProject;
 
-import javafx.scene.Scene;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
+import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 
@@ -13,25 +13,31 @@ public class MyToolbar extends UiTemp {
     Pane tool = new HBox(7);
     //HBox toolbar = new HBox();
 
+    //FIXME leave for now, test later move to use proper data per tool
     public Pane getTool() {
-
+        //if ()
         return tool;
     }
 
-    public void MyBar(Scene scene, GraphicsContext gc) {
+
+
+    public void MyBar(Pane p, GraphicsContext gc) {
 
         //all buttons here
         // Pen, PenX, Highlighter, HighlighterX
-        Button LB1 = new Button("Tool 1");
-        Button LB2 = new Button("Tool 2");
-        Button LB3 = new Button("Tool 3");
-        Button LB4 = new Button("Tool 4");
-        Button LB5 = new Button("Undo");
-        Button LB6 = new Button("Redo");
-        Button LB7 = new Button("Erase");
+        Button Pen_1 = new Button("Pen 1");
+        Button Pen_2 = new Button("Pen 2");
+        Button Highlighter_1 = new Button("Highlighter 1");
+        Button Highlighter_2 = new Button("Highlighter 4");
+        Button Undo = new Button("Undo");
+        Button Redo = new Button("Redo");
+        Button Erase = new Button("Erase");
 
-// add the tools for
-        tool.getChildren().addAll(LB1, LB2, LB3, LB4, LB5);
+        // toggle button for changing between pad types
+        ToggleButton Change_Pad =  new ToggleButton("Change Pad");
+
+        // add the tools to toolbar
+        tool.getChildren().addAll(Pen_1, Pen_2, Highlighter_1, Highlighter_2, Undo, Redo, Erase, Change_Pad);
 
         // Possible future updates-- Button(String text, Node icon);
 
@@ -43,49 +49,52 @@ public class MyToolbar extends UiTemp {
             System.out.println("Val: " + newVal);
         });
 
-        UtensilTemplate pen = new Pen(gc);
-        UtensilTemplate h = new Highlighter(gc);
+        UtensilFactory pen = new Pen(gc);
+        UtensilFactory h = new Highlighter(gc);
 
 
-        //listner for button 1
-        LB1.setOnAction(e ->{
+        //listener for button 1
+        Pen_1.setOnAction(e ->{
 
             // just setup the pen here
             pen.makeUtensil();
 
-            System.out.println("LB1 pressed");
+            System.out.println("Pen1 pressed");
         });
 
-        //listner for button 2
-        LB2.setOnAction(e ->{
+        //listener for button 2
+        Pen_2.setOnAction(e ->{
 
             h.makeUtensil();
 
-            System.out.println("LB2 pressed");
+            System.out.println("Pen2 pressed");
         });
 
-        //listner for button 3
+        //listener for button 3
 
-        LB3.setOnAction(e ->{
-            System.out.println("LB3 pressed");
+        Highlighter_1.setOnAction(e ->{
+            System.out.println("Highlighter1 pressed");
         });
 
-        //listner for button 4
-        LB4.setOnAction(e ->{
+        //listener for button 4
+        Highlighter_2.setOnAction(e ->{
+
+            System.out.println("Highlighter2 pressed");
 
         });
 
-        //listner for button 5
-        LB5.setOnAction(e ->{
-            System.out.println("LB5 pressed");
+        //listener for button 5
+        Undo.setOnAction(e ->{
+            System.out.println("Undo pressed");
         });
 
+        Redo.setOnAction(e ->{
+            System.out.println("Redo pressed");
+        });
 
-    }
-
-    public void newTool(UtensilTemplate utensil) {
-        utensil.makeUtensil();
-        gc.setGlobalAlpha(utensil.getTransparency());
+        Erase.setOnAction(e ->{
+            System.out.println("Erase pressed");
+        });
 
     }
 
@@ -107,3 +116,12 @@ for toolbar
 
 
  */
+
+/*
+    public void newTool(UtensilTemplate utensil) {
+        utensil.makeUtensil();
+        gc.setGlobalAlpha(utensil.getTransparency());
+
+    }
+
+*/

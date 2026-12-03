@@ -2,7 +2,7 @@ package UiTempProject;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class Highlighter extends UtensilTemplate {
+public class Highlighter extends UtensilFactory {
 
 
     public Highlighter(GraphicsContext gc) {

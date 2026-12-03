@@ -1,5 +1,7 @@
 package UiTempProject;
 
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 public class GridPad extends PadTemplate {
@@ -21,22 +23,31 @@ public class GridPad extends PadTemplate {
 
     }
 
-
     /* JavaFx useful methods:
             setGridLinesVisible()
 
          */
+
+    Canvas Gcnv;
+
+    //GraphicsContext g = Gcnv.getGraphicsContext2D();
+
     @Override
     public void createCanvas() {
         super.createCanvas();
-        // add grid overlay for the canvas
-        gc.setFill(Color.AQUA);
 
+        GraphicsContext g = Gcnv.getGraphicsContext2D();
+        // add grid overlay for the canvas
+        double x = 0;
+        double y = 0;
+
+        g.strokeLine(0,1, padWidth, 2);
+        g.strokeLine(0,1, 2, padHeight);
+
+
+        gc.setFill(Color.AQUA);
+        root.getChildren().add(Gcnv);
 
     }
-
-
-
-
 
 }

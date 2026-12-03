@@ -2,12 +2,12 @@ package UiTempProject;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class Pen extends UtensilTemplate {
+public class Pen extends UtensilFactory {
 
 
     public Pen(GraphicsContext gc) {
-
         super(gc);
+
 
     }
 

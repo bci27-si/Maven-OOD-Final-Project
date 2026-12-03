@@ -1,5 +1,6 @@
 package UiTempProject;
 
+import javafx.scene.canvas.Canvas;
 import javafx.scene.paint.Color;
 
 public class SketchPad extends PadTemplate{
@@ -14,11 +15,13 @@ public class SketchPad extends PadTemplate{
         padHeight = 700;
     }
 
+    Canvas Scnv;
+
     @Override
     public void createCanvas(){
         super.createCanvas();
         gc.setFill(Color.BEIGE);
-
+        root.getChildren().add(Scnv);
 
     }
 

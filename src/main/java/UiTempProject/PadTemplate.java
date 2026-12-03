@@ -42,8 +42,9 @@ public abstract class PadTemplate {
 
     public void applyToolbar(){
         // create a toolbar object
-        //MyToolbar bar = new MyToolbar();
-        //tool.MyBar(Scene UiTemp.get, GraphicsContext gc);
+        MyToolbar bar = new MyToolbar();
+        bar.MyBar(root, gc);
+        root.getChildren().add(bar.getTool());
 
     }
 
@@ -78,6 +79,17 @@ public abstract class PadTemplate {
     // invisible snap points if the visual grid is not visible
 
     public void gridSnap(int snap){
+
+        //first check if the point is null
+
+        if (x && y ){}
+
+        else if (x && y){}
+
+        else if (x && y){}
+
+        else
+
 
         if(!hasGridSnap){
             // sets snapping logic for invisible grid

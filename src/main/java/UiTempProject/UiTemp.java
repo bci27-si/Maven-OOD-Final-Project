@@ -7,7 +7,7 @@ public class UiTemp extends Application {
 
     @Override
     public void start(Stage stage) {
-        //stage is the windwow
+        //stage is the window
         stage.setTitle("PAD APP");
         stage.setResizable(true);
         PadTemplate GPad = new GridPad();

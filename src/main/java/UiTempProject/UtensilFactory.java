@@ -4,13 +4,14 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
 
 // change to template with the most basic things inthe template
-public abstract class UtensilTemplate {
+public abstract class UtensilFactory {
 
     // standard width of the utensil
     double width;
     double transparency;
 
-    public UtensilTemplate(GraphicsContext gc) {
+
+    public UtensilFactory(GraphicsContext gc) {
         this.gc = gc;
     }
 
@@ -19,6 +20,9 @@ public abstract class UtensilTemplate {
     /*
     line width - stroke attribute graphics context javafx
      */
+
+//FIXME this is not supposed to be a template method. FACTORY IMPLEMENTATION
+
     public String makeUtensil(){
         useColor();
         utensilWidth();
@@ -26,6 +30,7 @@ public abstract class UtensilTemplate {
 
         return "Utensil: Width: " + width + " Transparency: " + transparency;
     }
+
 
     public abstract String utensilWidth();
     public abstract String utensilTransparency();
@@ -35,8 +40,7 @@ public abstract class UtensilTemplate {
 
 
     public void useColor(){
-
-        gc.setFill(Color.BLACK);
+        //gc.setFill(Color.BLACK);
         gc.setStroke(Color.BLACK);
 
     }
