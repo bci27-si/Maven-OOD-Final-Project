@@ -1,3 +1,5 @@
+package UiTempProject;
+
 import javafx.application.*;
 
 // main class, single class from where everything begins.

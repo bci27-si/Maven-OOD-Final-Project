@@ -1,3 +1,5 @@
+package UiTempProject;
+
 public class Erase implements CommandInterface {
 
     // command for calling execute on erase

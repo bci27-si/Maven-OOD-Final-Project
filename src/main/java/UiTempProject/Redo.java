@@ -1,4 +1,6 @@
-public class Redo implements CommandInterface{
+package UiTempProject;
+
+public class Redo implements CommandInterface {
 
     Do r;
 

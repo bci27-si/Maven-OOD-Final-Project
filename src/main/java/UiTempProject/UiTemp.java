@@ -1,3 +1,4 @@
+package UiTempProject;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -71,6 +72,8 @@ public class UiTemp extends Application {
         });
         stage.show();
     }
+
+
 }
 //FIXME move this logic when tested for function
 /*

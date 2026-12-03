@@ -1,4 +1,6 @@
-public class Draw implements CommandInterface{
+package UiTempProject;
+
+public class Draw implements CommandInterface {
 
     private Marking draw;
     //private param input;

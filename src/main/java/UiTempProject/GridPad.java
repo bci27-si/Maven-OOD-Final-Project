@@ -1,4 +1,6 @@
-public class GridPad extends PadTemplate{
+package UiTempProject;
+
+public class GridPad extends PadTemplate {
 
     // Uses the Template classes to create the ui elements
     // from Ui Template (Name not final)

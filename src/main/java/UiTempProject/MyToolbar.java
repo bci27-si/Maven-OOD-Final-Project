@@ -1,3 +1,5 @@
+package UiTempProject;
+
 import javafx.scene.Scene;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;

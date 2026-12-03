@@ -1,8 +1,8 @@
 module com.example.mavenoodfinalproject {
     requires javafx.controls;
     requires javafx.fxml;
+    requires javafx.graphics;
 
-
-    opens com.example.mavenoodfinalproject to javafx.fxml;
-    exports com.example.mavenoodfinalproject;
+    opens UiTempProject to javafx.graphics, javafx.fxml;
+    exports UiTempProject;
 }
