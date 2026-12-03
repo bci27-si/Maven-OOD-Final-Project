@@ -14,7 +14,7 @@ public class UiTemp extends Application {
     ///     - canvas is the parent class everything looks up to,
     ///
     /// ===========
-    /// then using child classes work with addigng certain parts to it.
+    /// then using child classes work with adding certain parts to it.
     /// - buttons, and slider in one class
     /// - utensil logic called from a utensilUi class
     /// - errors related to actions
@@ -26,50 +26,11 @@ public class UiTemp extends Application {
         stage.setTitle("PAD APP");
         stage.setResizable(true);
 
-        //scene takes care of content area inside the window
-        // Pane-- something to place everything on in the stage container
-        Pane root = new Pane();
 
-        // move logic to pad to set dimensions on
-        // Set the size of tha main window
-        Scene scene = new Scene(root, 800, 800);
-
-        stage.setScene(scene);
-        // create a canvas
-        // below is the javafx canvas - get pad size with getter question
-        Canvas canvas = new Canvas(800, 800);
-        root.getChildren().add(canvas);
-
-
-        GraphicsContext gc = canvas.getGraphicsContext2D();
-
-        canvas.setOnMousePressed(e -> {
-            gc.beginPath();
-            gc.moveTo(e.getX(), e.getY());
-            gc.stroke();
-        });
-
-        canvas.setOnMouseDragged(e -> {
-            gc.lineTo(e.getX(), e.getY());
-            gc.stroke();
-        });
-
-        MyToolbar t =  new MyToolbar();
-        t.MyBar(scene,gc);
-
-        root.getChildren().add(t.getTool());
-
-        // create a layout
-
-        //FIXME use the same size of the scene for stage and canvas. not siddferent avls
-
-        //canvas.contains();
-        //canvas.add();
-
-        // this is cool
         stage.setOnCloseRequest(e -> {
             System.out.println("missing logic for closing the window");
         });
+
         stage.show();
     }
 

@@ -13,7 +13,6 @@ public class MyToolbar extends UiTemp {
     Pane tool = new HBox(7);
     //HBox toolbar = new HBox();
 
-
     public Pane getTool() {
 
         return tool;

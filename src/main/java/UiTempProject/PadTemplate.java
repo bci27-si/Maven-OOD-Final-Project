@@ -1,6 +1,9 @@
 package UiTempProject;
 
+import javafx.scene.Scene;
+import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.layout.Pane;
 
 public abstract class PadTemplate {
 
@@ -11,37 +14,50 @@ public abstract class PadTemplate {
 
     // template method
     public void displayBackground() {
-        createCanvas();
+
         setPadWidth();
         setPadHeight();
+        createCanvas();
+        applyToolbar();
+        useInput();
 
     }
 
     public abstract void setPadWidth();
     public abstract void setPadHeight();
 
+    Pane root = new Pane();
+    Scene scene = new Scene(root);
+    Canvas canvas = new Canvas();
+    GraphicsContext gc = canvas.getGraphicsContext2D();
 
+    public void createCanvas(){
+        root.getChildren().add(canvas);
 
-    /*
-
-    template class for types of drawing pads
-    will contain defaults, such as width, height, color, lines / grid for available pads.
-
-     */
 /*
-    public void displayBackground(){
-        // maybe swap this out for start method
+
+        canvas.setOnMousePressed(e -> {
+            gc.beginPath();
+            gc.moveTo(e.getX(), e.getY());
+            gc.stroke();
+        });
+
+        canvas.setOnMouseDragged(e -> {
+            gc.lineTo(e.getX(), e.getY());
+            gc.stroke();
+        });
+ */
+    }
+    public void applyToolbar(){
+        // create a toolbar object
+        //MyToolbar bar = new MyToolbar();
+        //tool.MyBar(Scene UiTemp.get, GraphicsContext gc);
 
     }
 
- */
-
-    public void createCanvas(){
-        // sets size (width, length)
-        // bg color, or img
-
-/*
-        GraphicsContext gc = canvas.getGraphicsContext2D();
+    public void useInput(){
+        // utensils handled here
+        //bar.
 
         canvas.setOnMousePressed(e -> {
             gc.beginPath();
@@ -54,17 +70,6 @@ public abstract class PadTemplate {
             gc.stroke();
         });
 
-
- */
-
-    }
-
-    // create a toolbar object
-    MyToolbar bar = new MyToolbar();
-
-    public void useInput(){
-        // utensils handled here
-        //bar.
 
     }
     // Below setup the boolean getters and setters
