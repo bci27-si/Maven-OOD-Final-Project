@@ -8,13 +8,13 @@ public class Pen extends UtensilFactory {
     public Pen(GraphicsContext gc) {
         super(gc);
 
-
     }
 
     @Override
     public String utensilWidth() {
         // in px, scale of 100
-        this.width = 300.0;
+        //this.width = 300.0;
+        gc.setLineWidth(this.width); // ideally about 1-5 width
 
         return "Pen class wdt";//"DEFAULT Utensil Width: ";
     }

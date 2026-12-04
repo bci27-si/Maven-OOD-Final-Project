@@ -6,7 +6,10 @@ public class Do {
     public void OperationUndo() {
 
     }
-
+// try restore method
+    /*
+    graphics context --> restore()
+     */
 
     public void OperationRedo() {
 

@@ -7,7 +7,7 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 
-public class MyToolbar extends UiTemp {
+public class MyToolbar {
 
     private GraphicsContext gc;
     Pane tool = new HBox(7);
@@ -45,6 +45,8 @@ public class MyToolbar extends UiTemp {
         Slider slider = new Slider();
 
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
+//FIXME Line Width
+            // g.setLinewidth(double lw); // default value is 1.0 SET A MAXIMUM SIZE IT GOES TO +INFINITY
 
             System.out.println("Val: " + newVal);
         });

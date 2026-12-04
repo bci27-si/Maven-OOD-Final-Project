@@ -1,0 +1,95 @@
+PadTemplate:
+/*
+
+    //private static String pad;
+
+    private int bg;
+    //private int fg;
+
+    private boolean hasGrid;
+    private boolean hasLines;
+
+    boolean hasGridSnap;
+    // invisible snap points if the visual grid is not visible
+
+    public void gridSnap(int snap){
+
+        //first check if the point is null
+
+        if (x && y ){}
+
+        else if (x && y){}
+
+        else if (x && y){}
+
+        else
+
+
+        if(!hasGridSnap){
+            // sets snapping logic for invisible grid
+
+            System.out.println("NOt sure why you called this method");
+            //return 0;
+        }
+
+        // probably default of 100 *100 grid
+        // can update later based on screensize
+        //return 100;
+    }
+
+ */
+
+
+UiTemplate
+
+JavaFx Components I will be using in priority coding order:
+
+            - Canvas
+            - Button
+                ui components--
+                Action Event
+                    https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.base/javafx/event/ActionEvent.html
+
+                Event Handler
+                    https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.base/javafx/event/EventHandler.html
+
+            - Toolbar
+                https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.controls/javafx/scene/control/ToolBar.html
+
+            - Slider
+
+            Nice to have (In order of... "I Want"):
+            - ToolTip
+                https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.controls/javafx/scene/control/skin/TooltipSkin.html#%3Cinit%3E(javafx.scene.control.Tooltip)
+
+            - Toggle Button (Highlights Active Tool)
+                https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.controls/javafx/scene/control/ToggleButton.html
+
+            - ContextMenu
+                (Popup Menu when a user selects a tool-> allows for tool specific changes on the fly SUBVIEW B2)
+            - ColorPicker
+
+            - canvas
+                https://docs.oracle.com/javafx/2/canvas/jfxpub-canvas.htm
+                ** quite useful for what I'm doing **
+
+            - basic inspiration for javafx
+                https://youtu.be/FLkOX4Eez6o
+
+
+     */
+
+/*
+
+- add javafx to the project as a sdk.
+- File > projectStructure > Library > add "the library from its directory"
+
+ CHANGE THE SCOPE OF THE DEPENDENCY to "Provided"
+ then go to modules and add the module. if you don't this error will appear in terminal:
+      "Error: JavaFX runtime components are missing, and are required to run this application"
+
+ */
+
+//in case of another java fx package problem...
+// C:\Users\NAME\.jdks\jdk-27.0.1.1\lib
+// C:\Jpackages\javafx-sdk-26.0.1\lib
