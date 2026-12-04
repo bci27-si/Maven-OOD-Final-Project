@@ -32,18 +32,22 @@ public abstract class PadTemplate {
     Canvas canvas = new Canvas();
     GraphicsContext gc = canvas.getGraphicsContext2D();
 
+    Pane ToggleLayer = new Pane();
+
     public void createCanvas(){
 
         canvas.setWidth(padWidth);
         canvas.setHeight(padHeight);
-        root.getChildren().add(canvas);
+        ToggleLayer.getChildren().add(canvas);
+        root.getChildren().add(ToggleLayer);
 
     }
 
+    // create a toolbar object
+    MyToolbar bar = new MyToolbar();
+
     public void applyToolbar(){
 
-        // create a toolbar object
-        MyToolbar bar = new MyToolbar();
         bar.MyBar(root, gc);
         root.getChildren().add(bar.getTool());
 
@@ -64,4 +68,19 @@ public abstract class PadTemplate {
         });
 
     }
+
+// prepping for other buttons, moving objects out of methods
+
+    Pane getLayer(){
+        return ToggleLayer;
+    }
+
+    GraphicsContext getGc(){
+        return gc;
+    }
+
+    MyToolbar getToolbar(){
+        return bar;
+    }
+
 }

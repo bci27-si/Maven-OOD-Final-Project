@@ -1,12 +1,20 @@
 package UiTempProject;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
 
 public class Highlighter extends UtensilFactory {
 
 
     public Highlighter(GraphicsContext gc) {
         super(gc);
+
+
+    }
+
+    @Override
+    public Color color() {
+        return Color.YELLOWGREEN;
     }
 
     @Override
@@ -18,11 +26,12 @@ public class Highlighter extends UtensilFactory {
         return "DEFAULT Utensil Width: " ;
     }
 
+
     @Override
     public String utensilTransparency() {
         // scale of 10
         this.transparency = 5.0;
-        // transparency gradient ? not sure how to do transparency without using multiple point approach
+        // transparency gradient
 
         return "Default Utensil Transparency: ";
     }

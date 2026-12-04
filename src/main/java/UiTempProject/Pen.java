@@ -1,6 +1,7 @@
 package UiTempProject;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
 
 public class Pen extends UtensilFactory {
 
@@ -11,12 +12,29 @@ public class Pen extends UtensilFactory {
     }
 
     @Override
+    public Color color() {
+        return Color.BLUE;
+    }
+
+    double lastWidth = 0;
+    double sliderVal = 1; //FIXME temp value until i connect this properly
+
+    @Override
     public String utensilWidth() {
+
+        // need to change this to update it
+        if(sliderVal == 1){
+            this.width = sliderVal;
+        }
+
+        else {
+            this.width = lastWidth;
+        }
         // in px, scale of 100
-        //this.width = 300.0;
+        //this.width = 5.0;
         gc.setLineWidth(this.width); // ideally about 1-5 width
 
-        return "Pen class wdt";//"DEFAULT Utensil Width: ";
+        return "Pen width";//"DEFAULT Utensil Width: ";
     }
 
     @Override

@@ -12,20 +12,19 @@ public class GridPad extends PadTemplate {
     @Override
     public void setPadWidth() {
         // sets the canvas width
-        padHeight = 800;
+        padWidth = 1200;
 
     }
+    //FIXME set snap to width and height of window ?
 
     @Override
     public void setPadHeight() {
         // sets the canvas height
-        padWidth = 900;
+        padHeight = 700;
 
     }
-
     /* JavaFx useful methods:
             setGridLinesVisible()
-
          */
 
     Canvas Gcnv =  new Canvas();
@@ -42,6 +41,10 @@ public class GridPad extends PadTemplate {
         Gcnv.setHeight(padHeight);
         Gcnv.setWidth(padWidth);
 
+        // bg MUST be ordered after size, before lines
+        g.setFill(Color.AQUA);
+        g.fillRect(0, 0, padWidth, padHeight);
+
         //g.setStroke(Color.BLACK);
         double LineWidth = 2;
 
@@ -57,14 +60,10 @@ public class GridPad extends PadTemplate {
             g.setLineWidth(LineWidth);
             g.strokeLine(0,y,padWidth,y);
         }
-        // x is left to right
-        // y is top to bottom
-        //g.strokeLine(x,y , x, padHeight);
-        //g.strokeLine(x,y, padWidth, y);
-        g.setFill(Color.AQUA);
+
         root.getChildren().add(0, Gcnv);
 
-        System.out.println("grid size: " + Gcnv.getWidth()+ " x " +Gcnv.getHeight());
+        System.out.println("grid size: " + Gcnv.getWidth()+ " x " + Gcnv.getHeight());
         System.out.println("root children: " + root.getChildren());
 
     }

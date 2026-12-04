@@ -41,15 +41,35 @@ public class MyToolbar {
 
         // Possible future updates-- Button(String text, Node icon);
 
+
         //slider
         Slider slider = new Slider();
+        tool.getChildren().addAll(slider);
 
         slider.valueProperty().addListener((obs, oldVal, newVal) -> {
 //FIXME Line Width
-            // g.setLinewidth(double lw); // default value is 1.0 SET A MAXIMUM SIZE IT GOES TO +INFINITY
-
+            //g.setLinewidth(double lw); // default value is 1.0 SET A MAXIMUM SIZE IT GOES TO +INFINITY
+            gc.setLineWidth(newVal.doubleValue());
             System.out.println("Val: " + newVal);
         });
+
+        Change_Pad.setOnAction(e -> {
+
+            if (Change_Pad.isSelected()) {
+
+// get children.bringtofront
+
+                System.out.println("Change Pad Selected: GridPad Enabled");
+
+            } else if (!Change_Pad.isSelected()) {
+
+
+                System.out.println("Change Pad Not Selected: Default (SketchPad) ");
+            }
+
+            System.out.println("Changing Pad");
+        });
+
 
         UtensilFactory pen = new Pen(gc);
         UtensilFactory h = new Highlighter(gc);

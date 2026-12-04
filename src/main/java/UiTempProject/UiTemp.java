@@ -10,15 +10,23 @@ public class UiTemp extends Application {
         //stage is the window
         stage.setTitle("PAD APP");
         stage.setResizable(true);
-        PadTemplate GPad = new GridPad();
+
         PadTemplate SPad = new SketchPad();
+        PadTemplate GPad = new GridPad();
 
-        GPad.displayBackground();
+
         SPad.displayBackground();
+        GPad.displayBackground();
 
+        //MyToolbar b = PadTemplate.getToolbar();
+        //b.set
+        //b.move it to front
 
-        stage.setScene(GPad.scene);
+        //b.getChange_Pad
+
         stage.setScene(SPad.scene);
+        stage.setScene(GPad.scene);
+
 
         stage.setOnCloseRequest(e ->
                 System.out.println("missing logic for closing the window" + e.getEventType()));

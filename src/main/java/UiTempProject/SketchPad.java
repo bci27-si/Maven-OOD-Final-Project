@@ -8,7 +8,7 @@ public class SketchPad extends PadTemplate{
     @Override
     public void setPadWidth() {
 
-        padWidth = 700 ;
+        padWidth = 1100 ;
     }
 
     @Override
@@ -26,9 +26,10 @@ public class SketchPad extends PadTemplate{
         GraphicsContext g = Scnv.getGraphicsContext2D();
 
         g.setFill(Color.BEIGE);
+        g.fillRect(0, 0, Scnv.getWidth(), Scnv.getHeight());
         root.getChildren().add(Scnv);
 
-
+        // leave for testing purposes... just in case
         System.out.println("grid size: " + Scnv.getWidth()+ " x " + Scnv.getHeight());
         System.out.println("root children: " + root.getChildren());
 
