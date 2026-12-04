@@ -41,6 +41,7 @@ public abstract class PadTemplate {
     }
 
     public void applyToolbar(){
+
         // create a toolbar object
         MyToolbar bar = new MyToolbar();
         bar.MyBar(root, gc);
@@ -49,9 +50,8 @@ public abstract class PadTemplate {
     }
 
     public void useInput(){
-        // utensils handled here
-        //bar.
 
+        // utensils handled here
         canvas.setOnMousePressed(e -> {
             gc.beginPath();
             gc.moveTo(e.getX(), e.getY());
@@ -65,42 +65,3 @@ public abstract class PadTemplate {
 
     }
 }
-/*
-
-    //private static String pad;
-
-    private int bg;
-    //private int fg;
-
-    private boolean hasGrid;
-    private boolean hasLines;
-
-    boolean hasGridSnap;
-    // invisible snap points if the visual grid is not visible
-
-    public void gridSnap(int snap){
-
-        //first check if the point is null
-
-        if (x && y ){}
-
-        else if (x && y){}
-
-        else if (x && y){}
-
-        else
-
-
-        if(!hasGridSnap){
-            // sets snapping logic for invisible grid
-
-            System.out.println("NOt sure why you called this method");
-            //return 0;
-        }
-
-        // probably default of 100 *100 grid
-        // can update later based on screensize
-        //return 100;
-    }
-
- */
