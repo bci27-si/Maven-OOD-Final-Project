@@ -45,8 +45,11 @@ UiTemplate
 JavaFx Components I will be using in priority coding order:
 
             - Canvas
+                https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.graphics/javafx/scene/canvas/Canvas.html
             - Button
+            https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.controls/javafx/scene/control/Button.html
                 ui components--
+
                 Action Event
                     https://docs.oracle.com/en/java/java-components/javafx/26/docs/javafx.base/javafx/event/ActionEvent.html
 
@@ -75,7 +78,6 @@ JavaFx Components I will be using in priority coding order:
 
             - basic inspiration for javafx
                 https://youtu.be/FLkOX4Eez6o
-
 
      */
 

@@ -42,7 +42,7 @@ public class Pen extends UtensilFactory {
         this.transparency = 10.0;
         // scale of 10
 
-        return "Pen class trs";//"Default Utensil Transparency: ";
+        return "Pen transparancy Value";//"Default Utensil Transparency: ";
     }
 
 }

@@ -32,6 +32,9 @@ public abstract class PadTemplate {
     Canvas canvas = new Canvas();
     GraphicsContext gc = canvas.getGraphicsContext2D();
 
+    // create a toolbar object
+    MyToolbar bar = new MyToolbar();
+
     Pane ToggleLayer = new Pane();
 
     public void createCanvas(){
@@ -43,11 +46,9 @@ public abstract class PadTemplate {
 
     }
 
-    // create a toolbar object
-    MyToolbar bar = new MyToolbar();
-
     public void applyToolbar(){
 
+        //FIXME modify to make sure toolbar is always over active canvas
         bar.MyBar(root, gc);
         root.getChildren().add(bar.getTool());
 
@@ -56,13 +57,13 @@ public abstract class PadTemplate {
     public void useInput(){
 
         // utensils handled here
-        canvas.setOnMousePressed(e -> {
+        root.setOnMousePressed(e -> {
             gc.beginPath();
             gc.moveTo(e.getX(), e.getY());
             gc.stroke();
         });
 
-        canvas.setOnMouseDragged(e -> {
+        root.setOnMouseDragged(e -> {
             gc.lineTo(e.getX(), e.getY());
             gc.stroke();
         });

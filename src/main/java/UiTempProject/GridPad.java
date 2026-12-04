@@ -28,10 +28,8 @@ public class GridPad extends PadTemplate {
          */
 
     Canvas Gcnv =  new Canvas();
-
-    //GraphicsContext g = Gcnv.getGraphicsContext2D();
-
     GraphicsContext g = Gcnv.getGraphicsContext2D();
+
     @Override
     public void createCanvas() {
         super.createCanvas();

@@ -64,6 +64,8 @@ public abstract class UtensilFactory {
         gc.setLineWidth(width);
         gc.setFill(grad);
 
+        //gc.setGlobalAlpha(transparency);
+
         //gc.setFill(Color.TRANSPARENT);
     }
 
@@ -73,7 +75,7 @@ public abstract class UtensilFactory {
     }
 
     public void useColor(){
-        //gc.setFill(Color.BLACK);
+
         gc.setStroke(color());
         //return color();
     }

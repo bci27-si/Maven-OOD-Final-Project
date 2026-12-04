@@ -10,6 +10,7 @@ public class Redo implements CommandInterface {
     }
 
     // concrete ocmmand class
+}
 
     //private do;
     //private param;
@@ -20,7 +21,6 @@ public class Redo implements CommandInterface {
         // do is the reciever class
         // param is the paramaters
 
-
         // return the action and command for future logging
         return "Command_Undo" + "Time" + "actions";
 
@@ -28,5 +28,3 @@ public class Redo implements CommandInterface {
     */
 
 
-
-}

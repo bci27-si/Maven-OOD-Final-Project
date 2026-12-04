@@ -17,17 +17,19 @@ public class SketchPad extends PadTemplate{
     }
 
     Canvas Scnv =  new Canvas();
+    GraphicsContext g = Scnv.getGraphicsContext2D();
+
+    //FIXME Does not show up in pad like grid does...
     public void createCanvas(){
         super.createCanvas();
 
         Scnv.setWidth(padWidth);
         Scnv.setHeight(padHeight);
 
-        GraphicsContext g = Scnv.getGraphicsContext2D();
-
         g.setFill(Color.BEIGE);
-        g.fillRect(0, 0, Scnv.getWidth(), Scnv.getHeight());
-        root.getChildren().add(Scnv);
+        g.fillRect(0, 0,padWidth, padHeight);
+
+        root.getChildren().add(1,Scnv);
 
         // leave for testing purposes... just in case
         System.out.println("grid size: " + Scnv.getWidth()+ " x " + Scnv.getHeight());
