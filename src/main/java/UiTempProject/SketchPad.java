@@ -8,6 +8,8 @@ public class SketchPad extends PadTemplate{
     @Override
     public void setPadWidth() {
 
+        //FIXME set both w,h as 'to window size'
+        // only reason not to,allow user use for both pads at once, with only outer edges matching the w and/or height
         padWidth = 1100 ;
     }
 
@@ -29,7 +31,7 @@ public class SketchPad extends PadTemplate{
         g.setFill(Color.BEIGE);
         g.fillRect(0, 0,padWidth, padHeight);
 
-        root.getChildren().add(1,Scnv);
+        root.getChildren().add(0,Scnv);
 
         // leave for testing purposes... just in case
         System.out.println("grid size: " + Scnv.getWidth()+ " x " + Scnv.getHeight());

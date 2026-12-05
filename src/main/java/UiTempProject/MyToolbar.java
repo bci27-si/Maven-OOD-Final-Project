@@ -10,9 +10,9 @@ import javafx.scene.layout.Pane;
 public class MyToolbar {
 
     //PadInvoker coms = new PadInvoker();
+    //private GraphicsContext gc;
 
-    private GraphicsContext gc;
-    Pane tool = new HBox(7);
+    Pane tool = new HBox(2);
     //HBox toolbar = new HBox();
 
     //FIXME leave for now, test later move to use proper data per tool
@@ -20,30 +20,32 @@ public class MyToolbar {
         //if ()
         return tool;
     }
+    //all buttons here
 
     // toggle button for changing between pad types
-    ToggleButton Change_Pad =  new ToggleButton("Change Pad");
+    ToggleButton Change_Pad =  new ToggleButton(" Change Pad ");
 
-
-    //all buttons here
     // Pen, PenX, Highlighter, HighlighterX
-    Button Pen_1 = new Button("Pen 1");
-    Button Pen_2 = new Button("Pen 2");
-    Button Highlighter_1 = new Button("Highlighter 1");
-    Button Highlighter_2 = new Button("Highlighter 4");
-    Button Undo = new Button("Undo");
-    Button Redo = new Button("Redo");
-    Button Erase = new Button("Erase");
+    Button Pen_1 = new Button(" Pen 1 ");
+    Button Pen_2 = new Button(" Pen 2 ");
+
+    Button Highlighter_1 = new Button(" Highlighter 1 ");
+    Button Highlighter_2 = new Button(" Highlighter 2 ");
+
+    Button Erase = new Button(" Erase ");
+
+    Button Undo = new Button(" Undo ");
+    Button Redo = new Button(" Redo ");
 
     //slider
     Slider slider = new Slider();
 
-    public void MyBar(Pane p, GraphicsContext gc) {
-
+    public void MyBar(Pane root, GraphicsContext gc) {
+// leave this0
         // Possible future updates-- Button(String text, Node icon);
 
         // add the tools to toolbar
-        tool.getChildren().addAll(Pen_1, Pen_2, Highlighter_1, Highlighter_2, Undo, Redo, Erase);
+        tool.getChildren().addAll(Pen_1, Pen_2, Highlighter_1, Highlighter_2, Erase, Undo, Redo);
 
         //toggle / toggles
         tool.getChildren().add(Change_Pad);
@@ -61,27 +63,6 @@ public class MyToolbar {
         return Change_Pad;
     }
 
-    public Button getUndo() {
-        return Undo;
-    }
-
-    public Button getRedo() {
-        return Redo;
-    }
-
-    public Button getErase() {
-        return Erase;
-    }
-
-    public Button getHighlighter_1() {
-        return Highlighter_1;
-    }
-
-
-    public Button getHighlighter_2() {
-        return Highlighter_2;
-    }
-
     public Button getPen_1() {
         return Pen_1;
     }
@@ -90,6 +71,32 @@ public class MyToolbar {
         return Pen_2;
     }
 
+    public Button getHighlighter_1() {
+        return Highlighter_1;
+    }
+
+    public Button getHighlighter_2() {
+        return Highlighter_2;
+    }
+
+    public Button getErase() {
+        return Erase;
+    }
+
+    public Button getUndo() {
+        return Undo;
+    }
+
+    public Button getRedo() {
+        return Redo;
+    }
+
+    public Slider getSlider() {
+        // not sure how this will work with all three vals
+        // either create multiple gets for overloading or two with 1 and logic ladder ( if's )
+
+        return slider;
+    }
 
 }
 /*

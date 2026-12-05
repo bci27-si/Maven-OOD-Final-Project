@@ -32,9 +32,11 @@ public abstract class PadTemplate {
     Canvas canvas = new Canvas();
     GraphicsContext gc = canvas.getGraphicsContext2D();
 
-    // create a toolbar object
+    // create a toolbar object, and personal pane
     MyToolbar bar = new MyToolbar();
+    Pane tb =  new Pane();
 
+    // for changing canvas
     Pane ToggleLayer = new Pane();
 
     public void createCanvas(){
@@ -42,17 +44,29 @@ public abstract class PadTemplate {
         canvas.setWidth(padWidth);
         canvas.setHeight(padHeight);
         ToggleLayer.getChildren().add(canvas);
+        // tb added last
+        tb.getChildren().add(bar.getTool());
         root.getChildren().add(ToggleLayer);
 
+        invoker.connectListener(bar,gc);
     }
 
     public void applyToolbar(){
 
         //FIXME modify to make sure toolbar is always over active canvas
         bar.MyBar(root, gc);
-        root.getChildren().add(bar.getTool());
+        root.getChildren().add(tb);
 
     }
+
+    public void SwitchCanvas(){
+        //canvas then toolbar
+        ToggleLayer.toFront();
+        tb.toFront();
+    }
+
+
+    PadInvoker invoker = new PadInvoker();
 
     public void useInput(){
 
@@ -60,12 +74,14 @@ public abstract class PadTemplate {
         root.setOnMousePressed(e -> {
             gc.beginPath();
             gc.moveTo(e.getX(), e.getY());
-            gc.stroke();
+            invoker.executeCommand(invoker.drawCmd);
+            //gc.stroke();
         });
 
         root.setOnMouseDragged(e -> {
             gc.lineTo(e.getX(), e.getY());
-            gc.stroke();
+            invoker.executeCommand(invoker.drawCmd);
+            //gc.stroke();
         });
 
     }
