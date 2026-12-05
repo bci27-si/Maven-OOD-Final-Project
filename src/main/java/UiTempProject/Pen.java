@@ -8,6 +8,8 @@ public class Pen extends UtensilFactory {
 
     public Pen(GraphicsContext gc) {
         super(gc);
+        width = 5;
+        // set starting width
 
     }
 
@@ -22,16 +24,8 @@ public class Pen extends UtensilFactory {
     @Override
     public String utensilWidth() {
 
-        // need to change this to update it
-        if(sliderVal == 1){
-            this.width = sliderVal;
-        }
-
-        else {
-            this.width = lastWidth;
-        }
         // in px, scale of 100
-        //this.width = 5.0;
+
         gc.setLineWidth(this.width); // ideally about 1-5 width
 
         return "Pen width";//"DEFAULT Utensil Width: ";

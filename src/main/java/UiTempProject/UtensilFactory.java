@@ -86,6 +86,14 @@ public abstract class UtensilFactory {
     public double getTransparency() {
         return transparency;
     }
+
+    // for slider to keep vals as toolbar selections differ
+    public void setWidth(double newWidth) {
+        this.width = newWidth;
+        gc.setLineWidth(newWidth);
+    }
+
+
 }
 
 /**

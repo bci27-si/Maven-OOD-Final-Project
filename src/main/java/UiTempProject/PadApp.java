@@ -41,6 +41,7 @@ public class PadApp extends Application {
         sketch.setOnAction(e -> {
 
             stage.setScene(GPad.scene);
+
             //System.out.println("Changing Pad");
             grid.setDisable(true);
         });
