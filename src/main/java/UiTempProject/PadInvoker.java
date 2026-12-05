@@ -4,13 +4,18 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class PadInvoker {
 
+    CommandInterface c;
+
     Marking marker;
 
     // Draw command here
-    CommandInterface drawCmd;
+    Draw drawCmd;
 
     // active utensil
-    UtensilFactory utensil;
+    UtensilFactory ActiveUtensil;
+
+    // changed so i have per utensil settings
+    UtensilFactory pen1,pen2,highlighter1,highlighter2;
 
     MyToolbar bar;
     GraphicsContext g;
@@ -22,72 +27,86 @@ public class PadInvoker {
         this.g = g;// keeping to store for utensil check so it doesnt throw errors
 
         marker = new Marking(g);
-        drawCmd = new Draw(marker);
+
+        pen1 = UtensilFactory.perTool("Pen1",g);
+        pen2 = UtensilFactory.perTool("Pen1",g);
+        highlighter1 = UtensilFactory.perTool("Highlighter1",g);
+        highlighter2 = UtensilFactory.perTool("Highlighter2",g);
 
         //listener for pen 1
         bar.getPen_1().setOnAction(e -> {
 
             // just setup the pen here
-            utensil = new Pen(g);
-            utensil.makeUtensil();
+            ActiveUtensil = pen1;
+            ActiveUtensil.makeUtensil();
 
-            // SET PEN WIDTH
-            bar.getSlider().setValue(utensil.getWidth());
-            marker.setCurrentUtensil(utensil);
+            // SET WIDTH
+            bar.getSlider().setValue(ActiveUtensil.getWidth());
+            marker.setCurrentUtensil(ActiveUtensil);
 
             System.out.println("Pen1 pressed");
         });
 
         bar.getSlider().valueProperty().addListener((obs, oldVal, newVal) -> {
 
-            //g.setLinewidth(double lw); // default value is 1.0 SET A MAXIMUM SIZE IT GOES TO +INFINITY
-            utensil.setWidth(newVal.doubleValue());
+            //g.setLinewidth(double lw);
+            if (ActiveUtensil != null) {
+                ActiveUtensil.setWidth(newVal.doubleValue());
+            }
+
             System.out.println("Val: " + newVal);
         });
 
 
         bar.getPen_2().setOnAction(e -> {
-            utensil = new Pen(g);
-            utensil.makeUtensil();
+            ActiveUtensil = pen2;
+            ActiveUtensil.makeUtensil();
 
-            bar.getSlider().setValue(utensil.getWidth());
-            marker.setCurrentUtensil(utensil);
+            bar.getSlider().setValue(ActiveUtensil.getWidth());
+            marker.setCurrentUtensil(ActiveUtensil);
         });
 
         bar.getHighlighter_1().setOnAction(e -> {
 
-            utensil = new Highlighter(g);
-            utensil.makeUtensil();
+            ActiveUtensil = highlighter1;
+            ActiveUtensil.makeUtensil();
 
-            bar.getSlider().setValue(utensil.getWidth());
-            marker.setCurrentUtensil(utensil);
+            bar.getSlider().setValue(ActiveUtensil.getWidth());
+            marker.setCurrentUtensil(ActiveUtensil);
         });
 
         bar.getHighlighter_2().setOnAction(e -> {
-            utensil = new Highlighter(g);
-            utensil.makeUtensil();
+            ActiveUtensil = highlighter2;
+            ActiveUtensil.makeUtensil();
 
-            bar.getSlider().setValue(utensil.getWidth());
-            marker.setCurrentUtensil(utensil);
+            bar.getSlider().setValue(ActiveUtensil.getWidth());
+            marker.setCurrentUtensil(ActiveUtensil);
+        });
+
+        bar.getUndo().setOnAction(e -> {
+            //c = UndoL
         });
 
     }
 
     public void utensilCheck(){
 
-        if(utensil == null){
-            utensil = new Pen(g);
-            utensil.makeUtensil();
+        if(ActiveUtensil == null){
+            ActiveUtensil = UtensilFactory.perTool("Pen1",g);
+            ActiveUtensil.makeUtensil();
 
-            // fix slider and
-            marker.setCurrentUtensil(utensil);
-            bar.getSlider().setValue(utensil.getWidth());
+            // fix slider
+            marker.setCurrentUtensil(ActiveUtensil);
+            bar.getSlider().setValue(ActiveUtensil.getWidth());
 
         }
 
     }
 
     public void addCommand(CommandInterface cmd) {
+        if(cmd != null){
+            CommandInterface.UndoList.add(cmd);
+        }
 
     }
 
@@ -104,6 +123,8 @@ public class PadInvoker {
 
         return drawCmd;
     }
+
+
 }
 /***
  * marking, CommandInterface, MyToolBar objects
@@ -119,15 +140,6 @@ public class PadInvoker {
 /*
     //=======================================
     // ui even listeners placed here for now
-
-    //listener for button 5
-        Undo.setOnAction(e ->{
-        System.out.println("Undo pressed");
-    });
-
-        Redo.setOnAction(e ->{
-        System.out.println("Redo pressed");
-    });
 
         Erase.setOnAction(e ->{
         System.out.println("Erase pressed");

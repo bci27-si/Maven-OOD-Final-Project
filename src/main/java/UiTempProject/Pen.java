@@ -39,7 +39,7 @@ public class Pen extends UtensilFactory {
 
     @Override
     public double utensilTransparency() {
-        this.transparency = 10.0;
+        this.transparency = 1;
         // scale of 10
 
         return this.transparency;//"Default Utensil Transparency: ";

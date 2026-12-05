@@ -35,6 +35,28 @@ public abstract class UtensilFactory {
         return "Utensil: Width: " + width + " Transparency: " + transparency;
     }
 
+    // method for specific utensil settings
+    // used switch bc if doesn't work
+    public static UtensilFactory perTool(String type, GraphicsContext g) {
+
+        if(type.equals("pen1")){
+            new Pen(g);
+        }
+        else if(type.equals("pen2")){
+            new Pen(g);
+        }
+        else if(type.equals("highlighter1")){
+            new Highlighter(g);
+        }
+        else if(type.equals("highlighter2")){
+            new Highlighter(g);
+
+        }
+        // default utensil
+        return new Pen(g);
+
+
+    }
     public abstract boolean getGrad();
     public abstract double defeultWidth();
 
