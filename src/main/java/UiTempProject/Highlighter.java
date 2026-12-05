@@ -8,7 +8,7 @@ public class Highlighter extends UtensilFactory {
 
     public Highlighter(GraphicsContext gc) {
         super(gc);
-
+        this.width = 15;
 
     }
 
