@@ -7,6 +7,10 @@ public class Erase implements CommandInterface {
     private Marking erase;
     //private param input;
 
+    public Erase(Marking erase) {
+        this.erase = erase;
+    }
+
     @Override
     public void execute() {
         erase.operationErase();

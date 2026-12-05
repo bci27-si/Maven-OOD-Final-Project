@@ -1,22 +1,59 @@
 package UiTempProject;
 
+import javafx.scene.canvas.GraphicsContext;
+
 public class PadInvoker{
 
-/*
-private command
+    //UtensilFactory pen = new Pen(gc);
+    //UtensilFactory h = new Highlighter(gc);
 
-    public void setCommand(command){
+    Marking marker;
+    //Canvas canvas;
+    //GraphicsContext gc;
+
+// holds here
+    CommandInterface drawCmd;
+
+    // active utensil
+    UtensilFactory utensil;
+
+
+    // add all listeners here
+    public void connectListener(MyToolbar bar, GraphicsContext g){
+
+        marker = new Marking(g);
+        drawCmd = new Draw(marker);
+
+
+        //listener for pen 1
+        bar.getPen_1().setOnAction(e ->{
+
+            // just setup the pen here
+            utensil = new Pen(g);
+            utensil.makeUtensil();
+            marker.setCurrentUtensil(utensil);
+
+            System.out.println("Pen1 pressed");
+        });
+
 
     }
-*/
+
+
 
     public void addCommand(CommandInterface cmd) {
-
 
     }
 
     public void executeCommand(CommandInterface exCmd) {
+        addCommand(exCmd);
+        exCmd.execute();
 
+    }
+
+    public CommandInterface getCommand() {
+
+        return drawCmd;
     }
 
 /*
@@ -31,36 +68,7 @@ private command
         System.out.println("Val: " + newVal);
     });
 
-        Change_Pad.setOnAction(e -> {
 
-        if (Change_Pad.isSelected()) {
-
-// get children.bringtofront
-
-            System.out.println("Change Pad Selected: GridPad Enabled");
-
-        } else if (!Change_Pad.isSelected()) {
-
-
-            System.out.println("Change Pad Not Selected: Default (SketchPad) ");
-        }
-
-        System.out.println("Changing Pad");
-    });
-
-
-    UtensilFactory pen = new Pen(gc);
-    UtensilFactory h = new Highlighter(gc);
-
-
-    //listener for button 1
-        Pen_1.setOnAction(e ->{
-
-        // just setup the pen here
-        pen.makeUtensil();
-
-        System.out.println("Pen1 pressed");
-    });
 
     //listener for button 2
         Pen_2.setOnAction(e ->{
