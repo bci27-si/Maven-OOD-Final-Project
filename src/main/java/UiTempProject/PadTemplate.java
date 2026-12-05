@@ -47,13 +47,14 @@ public abstract class PadTemplate {
 
         root.getChildren().add(ToggleLayer);
 
-        invoker.connectListener(bar,gc);
     }
 
     public void applyToolbar(){
 
         bar.MyBar(root, gc);
         root.getChildren().add(bar.getTool());
+
+        invoker.connectListener(bar,gc);
 
     }
 

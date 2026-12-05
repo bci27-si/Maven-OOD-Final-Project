@@ -52,16 +52,18 @@ public abstract class UtensilFactory {
 
     // setup specific vars for each utensil to individually override
     GraphicsContext gc;
-    double startx;
-    double starty;
-    double endx;
-    double endy;
+    double startx = 0;
+    double starty = 0;
+    double endx = 1;
+    double endy = 1;
     LinearGradient grad = new LinearGradient(startx,starty,endx,endy,
             true, CycleMethod.NO_CYCLE, col1,col2);
 
 
     public void applySettings(GraphicsContext gc){
         gc.setLineWidth(width);
+
+        gc.setStroke(grad);
         gc.setFill(grad);
         gc.setGlobalAlpha(transparency);
 

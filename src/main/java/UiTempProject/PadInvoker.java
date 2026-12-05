@@ -113,6 +113,9 @@ public class PadInvoker {
  *
  *
  */
+
+//FIXME some bug is causing the value of the tools to go back to where they started. prob width. fix later
+
 /*
     //=======================================
     // ui even listeners placed here for now
