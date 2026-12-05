@@ -8,14 +8,14 @@ public class SketchPad extends PadTemplate{
     @Override
     public void setPadWidth() {
 
-        //FIXME set both w,h as 'to window size'
-        // only reason not to,allow user use for both pads at once, with only outer edges matching the w and/or height
         padWidth = 1100 ;
+        System.out.println(padWidth);
     }
 
     @Override
     public void setPadHeight() {
-        padHeight = 700;
+        padHeight = 800;
+        System.out.println(padHeight);
     }
 
     Canvas Scnv =  new Canvas();
@@ -28,7 +28,7 @@ public class SketchPad extends PadTemplate{
         Scnv.setWidth(padWidth);
         Scnv.setHeight(padHeight);
 
-        g.setFill(Color.BEIGE);
+        g.setFill(Color.GRAY);
         g.fillRect(0, 0,padWidth, padHeight);
 
         root.getChildren().add(0,Scnv);

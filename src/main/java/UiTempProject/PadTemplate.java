@@ -41,10 +41,17 @@ public abstract class PadTemplate {
 
     public void createCanvas(){
 
+        // extra, sets the window size to match the canvi
+        root.setPrefSize(padWidth, padHeight);
+
         canvas.setWidth(padWidth);
         canvas.setHeight(padHeight);
-        ToggleLayer.getChildren().add(canvas);
 
+        // sets the width and height properties of the canvi to the window respectively
+        canvas.widthProperty().bind(root.widthProperty());
+        canvas.heightProperty().bind(root.heightProperty());
+
+        ToggleLayer.getChildren().add(canvas);
         root.getChildren().add(ToggleLayer);
 
     }
@@ -63,7 +70,6 @@ public abstract class PadTemplate {
         ToggleLayer.toFront();
         bar.getTool().toFront();
     }
-
 
     PadInvoker invoker = new PadInvoker();
 

@@ -8,9 +8,17 @@ public class Pen extends UtensilFactory {
 
     public Pen(GraphicsContext gc) {
         super(gc);
-        this.width = 5;
         // set starting width
+        this.width = defeultWidth();
+    }
 
+    public boolean getGrad(){
+        return false;
+    }
+
+    @Override
+    public double defeultWidth() {
+        return 5;
     }
 
     @Override
@@ -22,21 +30,19 @@ public class Pen extends UtensilFactory {
     //double sliderVal = 1;
 
     @Override
-    public String utensilWidth() {
-
+    public double utensilWidth() {
         // in px, scale of 100
+        //gc.setLineWidth(this.width); // ideally about 1-5 width
 
-        gc.setLineWidth(this.width); // ideally about 1-5 width
-
-        return "Pen width";//"DEFAULT Utensil Width: ";
+        return this.getWidth();
     }
 
     @Override
-    public String utensilTransparency() {
+    public double utensilTransparency() {
         this.transparency = 10.0;
         // scale of 10
 
-        return "Pen transparancy Value";//"Default Utensil Transparency: ";
+        return this.transparency;//"Default Utensil Transparency: ";
     }
 
 }

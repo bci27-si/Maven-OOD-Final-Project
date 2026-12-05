@@ -7,7 +7,10 @@ import javafx.scene.paint.Color;
 public class GridPad extends PadTemplate {
 
     // Uses the Template classes to create the ui elements
-    // from Ui Template (Name not final)
+
+    Canvas Gcnv =  new Canvas();
+    GraphicsContext g = Gcnv.getGraphicsContext2D();
+
 
     @Override
     public void setPadWidth() {
@@ -21,15 +24,10 @@ public class GridPad extends PadTemplate {
     public void setPadHeight() {
         // sets the canvas height
         padHeight = 700;
-
     }
     /* JavaFx useful methods:
             setGridLinesVisible()
          */
-
-    Canvas Gcnv =  new Canvas();
-    GraphicsContext g = Gcnv.getGraphicsContext2D();
-
     @Override
     public void createCanvas() {
         super.createCanvas();

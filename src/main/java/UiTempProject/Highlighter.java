@@ -8,8 +8,18 @@ public class Highlighter extends UtensilFactory {
 
     public Highlighter(GraphicsContext gc) {
         super(gc);
-        this.width = 15;
+        // start width
+        this.width = defeultWidth();
 
+    }
+
+    @Override
+    public double defeultWidth() {
+        return 15;
+    }
+
+    public boolean getGrad(){
+        return true;
     }
 
     @Override
@@ -18,23 +28,19 @@ public class Highlighter extends UtensilFactory {
     }
 
     @Override
-    public String utensilWidth() {
-        //this.width = 10.0;
+    public double utensilWidth() {
+        gc.setLineWidth(this.width);
         // in px, scale of 100
-        gc.setLineWidth(this.width); // ideally about 15 width
 
-        return "DEFAULT Utensil Width: " ;
+        return this.getWidth();
     }
-
 
     @Override
-    public String utensilTransparency() {
+    public double utensilTransparency() {
         // scale of 10
-        this.transparency = 5.0;
-        // transparency gradient
+        this.transparency = 0.5;
 
-        return "Default Utensil Transparency: ";
+        return this.transparency;
     }
-
 
 }
