@@ -5,7 +5,6 @@ import javafx.scene.canvas.GraphicsContext;
 public class PadInvoker {
 
     CommandInterface c;
-
     Marking marker;
 
     // Draw command here
@@ -14,7 +13,7 @@ public class PadInvoker {
     // active utensil
     UtensilFactory ActiveUtensil;
 
-    // changed so i have per utensil settings
+    // per utensil settings
     UtensilFactory pen1,pen2,highlighter1,highlighter2;
 
     MyToolbar bar;
@@ -44,7 +43,7 @@ public class PadInvoker {
 
             // fixed, tool created then width added.
             marker.setCurrentUtensil(ActiveUtensil);
-            // SET WIDTH
+            // SET WIDTH OF ACTIVE UTENSIL
             bar.getSlider().setValue(ActiveUtensil.getWidth());
 
             System.out.println("Pen-1 ; " + e);
@@ -92,10 +91,6 @@ public class PadInvoker {
             System.out.println("Slider Final Value; " + e);
         });
 
-        bar.getUndo().setOnAction(e -> {
-            //c = UndoL
-        });
-
     }
 
     public void utensilCheck(){
@@ -116,7 +111,6 @@ public class PadInvoker {
         if(cmd != null){
             CommandInterface.UndoList.add(cmd);
         }
-
     }
 
     public void executeCommand(CommandInterface exCmd) {
@@ -143,20 +137,5 @@ public class PadInvoker {
  *
  *
  */
-
-//FIXME some bug is causing the value of the tools to go back to where they started. prob width. fix later
-
-/*
-    //=======================================
-    // ui even listeners placed here for now
-
-        Erase.setOnAction(e ->{
-        System.out.println("Erase pressed");
-    });
-
-
- */
-
-
 
 

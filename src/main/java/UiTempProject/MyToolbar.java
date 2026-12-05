@@ -11,7 +11,6 @@ public class MyToolbar {
 
     Pane tool = new HBox(2);
 
-    //FIXME leave for now, test later move to use proper data per tool
     public Pane getTool() {
         // "" ()
         return tool;
@@ -36,7 +35,7 @@ public class MyToolbar {
     //Slider
     Slider slider = new Slider();
 
-    public void MyBar(Pane root, GraphicsContext gc) {
+    public void MyBar(Pane root) {
 
         // add the tools to toolbar
         tool.getChildren().addAll(Pen_1, Pen_2, Highlighter_1, Highlighter_2, Erase, Undo, Redo);

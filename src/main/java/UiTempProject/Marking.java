@@ -28,9 +28,15 @@ public class Marking {
 
         mUtensil.makeUtensil();
         gc.stroke();
-// FIXME probably not transparent, just make white for now, or getPadColor()
         //System.out.println("operation Erase ");
 
     }
 
+    /**
+     * Marking receiver class
+     * methods;
+     * operationDraw
+     * operationErase
+     *
+     */
 }

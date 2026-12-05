@@ -11,8 +11,6 @@ public abstract class PadTemplate {
     protected int padWidth;
     protected int padHeight;
 
-    // type of canvas
-
     // template method
     public void displayBackground() {
 
@@ -28,6 +26,7 @@ public abstract class PadTemplate {
     public abstract void setPadWidth();
     public abstract void setPadHeight();
 
+    // objects for the ui layers
     Pane root = new Pane();
     Scene scene = new Scene(root);
     Canvas canvas = new Canvas();
@@ -58,7 +57,7 @@ public abstract class PadTemplate {
 
     public void applyToolbar(){
 
-        bar.MyBar(root, gc);
+        bar.MyBar(root);
         root.getChildren().add(bar.getTool());
 
         invoker.connectListener(bar,gc);
