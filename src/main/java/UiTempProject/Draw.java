@@ -9,7 +9,6 @@ public class Draw implements CommandInterface {
         this.draw = draw;
     }
 
-
     // command for calling execute on draw
 
     @Override
@@ -17,15 +16,10 @@ public class Draw implements CommandInterface {
         draw.operationDraw();
     }
 
-
-
 }
 
-/*
 
-    public String CommandDraw(){
-
-        return "Command_Undo" + "Time" + "actions";
-    }
-
+/**
+ * Constructor
+ * execute command from interface
  */

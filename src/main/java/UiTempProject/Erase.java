@@ -16,14 +16,5 @@ public class Erase implements CommandInterface {
         erase.operationErase();
     }
 
-
 }
 
-/*
-public String EraseCommand() {
-
-
-        return "Command_Undo" + "Time" + "actions";
-    }
-
- */
