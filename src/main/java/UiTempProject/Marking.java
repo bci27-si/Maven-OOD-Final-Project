@@ -4,14 +4,12 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class Marking {
 
+    GraphicsContext gc;
+    UtensilFactory mUtensil;
+
     public Marking(GraphicsContext gc){
         this.gc = gc;
     }
-
-
-    GraphicsContext gc;
-
-    UtensilFactory mUtensil;
 
     public void setCurrentUtensil(UtensilFactory u){
 
@@ -24,13 +22,13 @@ public class Marking {
         gc.stroke();
 
         System.out.println("operation Draw ");
-
     }
-
-
 
     public void operationErase(){
 
+        mUtensil.makeUtensil();
+        gc.stroke();
+// FIXME probably not transparent, just make white for now, or getPadColor()
         System.out.println("operation Erase *** NOT complete");
 
     }

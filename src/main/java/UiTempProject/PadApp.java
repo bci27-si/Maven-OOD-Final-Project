@@ -18,8 +18,10 @@ public class PadApp extends Application {
         stage.setResizable(true);
 
         changePad(stage);
-
         stage.setScene(SPad.scene);
+
+        SPad.displayBackground();
+        GPad.displayBackground();
 
         // switch pad
         //stage.setScene(GPad.scene);
@@ -35,9 +37,6 @@ public class PadApp extends Application {
         ToggleButton sketch = SPad.getToolbar().Change_Pad;
         ToggleButton grid = GPad.getToolbar().Change_Pad;
 
-        SPad.displayBackground();
-        GPad.displayBackground();
-
         // Action Listener
         sketch.setOnAction(e -> {
 
@@ -45,7 +44,6 @@ public class PadApp extends Application {
             //System.out.println("Changing Pad");
             grid.setDisable(true);
         });
-
 
         grid.setOnAction(e -> {
             stage.setScene(SPad.scene);
