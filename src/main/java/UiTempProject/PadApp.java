@@ -57,8 +57,15 @@ public class PadApp extends Application {
         });
     }
 
+    /**
+     * PadApp main [client] Class
+     * Contains;
+     * start9Stage stage0
+     * changePad9Stage stage0
+     *
+     * change pad has logic for switching pads
+     *
+     */
 }
 
-//FIXME ad if / null check to tools so they don't randomly break in the background
-// Sketch pad on bottom shows first
 

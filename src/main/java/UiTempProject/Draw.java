@@ -14,7 +14,6 @@ public class Draw implements CommandInterface {
     WritableImage last;
 
     public Draw(Marking draw, WritableImage first, WritableImage last) {
-
         this.draw = draw;
         this.first = first;
         this.last = last;

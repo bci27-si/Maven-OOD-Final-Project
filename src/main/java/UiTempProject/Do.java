@@ -12,14 +12,11 @@ public class Do {
             System.out.println("There are no commands to undo.");
 
         }
-
         //adding the most recent command action
         CommandInterface recentCmd = CommandInterface.UndoList.get(CommandInterface.UndoList.size()-1);
         CommandInterface.RedoList.add(recentCmd);
 
         //recentCmd.
-
-
     }
 // try restore method
     /*
@@ -40,5 +37,11 @@ public class Do {
 
     }
 
-
+/**
+ * Do receiver class
+ * methods;
+ * OperationUndo
+ * operationRedo
+ *
+ */
 }

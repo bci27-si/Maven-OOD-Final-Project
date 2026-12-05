@@ -42,11 +42,12 @@ public class PadInvoker {
             ActiveUtensil = pen1;
             ActiveUtensil.makeUtensil();
 
+            // fixed, tool created then width added.
+            marker.setCurrentUtensil(ActiveUtensil);
             // SET WIDTH
             bar.getSlider().setValue(ActiveUtensil.getWidth());
-            marker.setCurrentUtensil(ActiveUtensil);
 
-            System.out.println("Pen1 pressed");
+            System.out.println("Pen-1 ; " + e);
         });
 
         bar.getSlider().valueProperty().addListener((obs, oldVal, newVal) -> {
@@ -59,15 +60,17 @@ public class PadInvoker {
             System.out.println("Val: " + newVal);
         });
 
-
+        //Pen 2 action listener for button in MyToolbar
         bar.getPen_2().setOnAction(e -> {
             ActiveUtensil = pen2;
             ActiveUtensil.makeUtensil();
 
             bar.getSlider().setValue(ActiveUtensil.getWidth());
             marker.setCurrentUtensil(ActiveUtensil);
+            System.out.println("Highlighter-2 ; " + e);
         });
 
+        //Highlighter 1 action listener for button in MyToolbar
         bar.getHighlighter_1().setOnAction(e -> {
 
             ActiveUtensil = highlighter1;
@@ -75,14 +78,18 @@ public class PadInvoker {
 
             bar.getSlider().setValue(ActiveUtensil.getWidth());
             marker.setCurrentUtensil(ActiveUtensil);
+
+                System.out.println("Highlighter-1 ; " + e);
         });
 
+        //Highlighter 2 action listener for button in MyToolbar
         bar.getHighlighter_2().setOnAction(e -> {
             ActiveUtensil = highlighter2;
             ActiveUtensil.makeUtensil();
 
             bar.getSlider().setValue(ActiveUtensil.getWidth());
             marker.setCurrentUtensil(ActiveUtensil);
+            System.out.println("Slider Final Value; " + e);
         });
 
         bar.getUndo().setOnAction(e -> {
@@ -94,7 +101,7 @@ public class PadInvoker {
     public void utensilCheck(){
 
         if(ActiveUtensil == null){
-            ActiveUtensil = UtensilFactory.perTool("pen1",g);
+            ActiveUtensil = pen1;
             ActiveUtensil.makeUtensil();
 
             // fix slider

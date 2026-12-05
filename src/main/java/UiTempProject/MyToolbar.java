@@ -9,15 +9,11 @@ import javafx.scene.layout.Pane;
 
 public class MyToolbar {
 
-    //PadInvoker coms = new PadInvoker();
-    //private GraphicsContext gc;
-
     Pane tool = new HBox(2);
-    //HBox toolbar = new HBox();
 
     //FIXME leave for now, test later move to use proper data per tool
     public Pane getTool() {
-        //if ()
+        // "" ()
         return tool;
     }
     //all buttons here
@@ -25,7 +21,7 @@ public class MyToolbar {
     // toggle button for changing between pad types
     ToggleButton Change_Pad =  new ToggleButton(" Change Pad ");
 
-    // Pen, PenX, Highlighter, HighlighterX
+    // Pen, PenX, Highlighter, HighlighterX standard buttons
     Button Pen_1 = new Button(" Pen 1 ");
     Button Pen_2 = new Button(" Pen 2 ");
 
@@ -37,12 +33,10 @@ public class MyToolbar {
     Button Undo = new Button(" Undo ");
     Button Redo = new Button(" Redo ");
 
-    //slider
+    //Slider
     Slider slider = new Slider();
 
     public void MyBar(Pane root, GraphicsContext gc) {
-// leave this0
-        // Possible future updates-- Button(String text, Node icon);
 
         // add the tools to toolbar
         tool.getChildren().addAll(Pen_1, Pen_2, Highlighter_1, Highlighter_2, Erase, Undo, Redo);
@@ -53,11 +47,12 @@ public class MyToolbar {
         //slider/ sliders
         tool.getChildren().addAll(slider);
 
+        // added max and min values for the slider
+        slider.setMin(1);
+        slider.setMax(200);
+
     }
-
-    // for now ill setup getters for the buttons then
-    //  move everything around later to fit the coerrect way once it works / starts to work out
-
+// toolbar related getter methods
     public ToggleButton getChange_Pad() {
 
         return Change_Pad;

@@ -12,9 +12,11 @@ public class Undo implements CommandInterface {
         u.OperationUndo();
     }
 
-    // concrete ocmmand class
-
-        // do is the reciever class
-        // param is the paramaters
-
+    /**
+     *  concrete command class
+     *  creates Do Object from receiver class
+     *  constructor Undo
+     *  uses execute command from CommandInterface
+     */
 }
+

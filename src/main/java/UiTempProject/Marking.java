@@ -21,7 +21,7 @@ public class Marking {
         mUtensil.makeUtensil();
         gc.stroke();
 
-        System.out.println("operation Draw ");
+        //System.out.println("operation Draw ");
     }
 
     public void operationErase(){
@@ -29,7 +29,7 @@ public class Marking {
         mUtensil.makeUtensil();
         gc.stroke();
 // FIXME probably not transparent, just make white for now, or getPadColor()
-        System.out.println("operation Erase *** NOT complete");
+        //System.out.println("operation Erase ");
 
     }
 
