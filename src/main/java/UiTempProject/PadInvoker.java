@@ -13,11 +13,13 @@ public class PadInvoker {
     UtensilFactory utensil;
 
     MyToolbar bar;
+    GraphicsContext g;
 
     // add all listeners here
     public void connectListener(MyToolbar bar, GraphicsContext g) {
 
         this.bar = bar;
+        this.g = g;// keeping to store for utensil check so it doesnt throw errors
 
         marker = new Marking(g);
         drawCmd = new Draw(marker);
@@ -35,15 +37,14 @@ public class PadInvoker {
 
             System.out.println("Pen1 pressed");
         });
-/*
-        marker.valueProperty().addListener((obs, oldVal, newVal) -> {
+
+        bar.getSlider().valueProperty().addListener((obs, oldVal, newVal) -> {
 
             //g.setLinewidth(double lw); // default value is 1.0 SET A MAXIMUM SIZE IT GOES TO +INFINITY
-            g.setLineWidth(newVal.doubleValue());
+            utensil.setWidth(newVal.doubleValue());
             System.out.println("Val: " + newVal);
         });
 
- */
 
         bar.getPen_2().setOnAction(e -> {
             utensil = new Pen(g);
@@ -72,11 +73,28 @@ public class PadInvoker {
 
     }
 
+    public void utensilCheck(){
+
+        if(utensil == null){
+            utensil = new Pen(g);
+            utensil.makeUtensil();
+
+            // fix slider and
+            marker.setCurrentUtensil(utensil);
+            bar.getSlider().setValue(utensil.getWidth());
+
+        }
+
+    }
+
     public void addCommand(CommandInterface cmd) {
 
     }
 
     public void executeCommand(CommandInterface exCmd) {
+
+        // checks every time  in order
+        utensilCheck();
         addCommand(exCmd);
         exCmd.execute();
 
