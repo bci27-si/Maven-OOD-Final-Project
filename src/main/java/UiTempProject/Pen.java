@@ -9,7 +9,7 @@ public class Pen extends UtensilFactory {
     public Pen(GraphicsContext gc) {
         super(gc);
         // set starting width
-        this.width = defeultWidth();
+        this.width = defaultWidth();
     }
 
     public boolean getGrad(){
@@ -17,7 +17,7 @@ public class Pen extends UtensilFactory {
     }
 
     @Override
-    public double defeultWidth() {
+    public double defaultWidth() {
         return 5;
     }
 

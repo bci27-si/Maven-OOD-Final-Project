@@ -9,12 +9,12 @@ public class Highlighter extends UtensilFactory {
     public Highlighter(GraphicsContext gc) {
         super(gc);
         // start width
-        this.width = defeultWidth();
+        this.width = defaultWidth();
 
     }
 
     @Override
-    public double defeultWidth() {
+    public double defaultWidth() {
         return 15;
     }
 

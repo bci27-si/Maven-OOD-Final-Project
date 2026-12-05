@@ -12,7 +12,7 @@ public abstract class UtensilFactory {
     GraphicsContext gc;
 
     // standard width of the utensil
-    double width = defeultWidth();
+    double width = defaultWidth();
     double transparency;
 
     public UtensilFactory(GraphicsContext gc) {
@@ -39,17 +39,17 @@ public abstract class UtensilFactory {
     // used switch bc if doesn't work
     public static UtensilFactory perTool(String type, GraphicsContext g) {
 
-        if(type.equals("pen1")){
-            new Pen(g);
+        if(type.equalsIgnoreCase("Pen1")){
+             return new Pen(g);
         }
-        else if(type.equals("pen2")){
-            new Pen(g);
+        else if(type.equalsIgnoreCase("Pen2")){
+            return new Pen(g);
         }
-        else if(type.equals("highlighter1")){
-            new Highlighter(g);
+        else if(type.equalsIgnoreCase("Highlighter1")){
+            return new Highlighter(g);
         }
-        else if(type.equals("highlighter2")){
-            new Highlighter(g);
+        else if(type.equalsIgnoreCase("Highlighter2")){
+            return new Highlighter(g);
 
         }
         // default utensil
@@ -58,7 +58,7 @@ public abstract class UtensilFactory {
 
     }
     public abstract boolean getGrad();
-    public abstract double defeultWidth();
+    public abstract double defaultWidth();
 
     public abstract double utensilWidth();
     public abstract double utensilTransparency();
