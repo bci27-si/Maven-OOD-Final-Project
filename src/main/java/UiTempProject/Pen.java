@@ -8,7 +8,7 @@ public class Pen extends UtensilFactory {
 
     public Pen(GraphicsContext gc) {
         super(gc);
-        width = 5;
+        this.width = 5;
         // set starting width
 
     }
@@ -18,8 +18,8 @@ public class Pen extends UtensilFactory {
         return Color.BLUE;
     }
 
-    double lastWidth = 0;
-    double sliderVal = 1; //FIXME temp value until i connect this properly
+    //double lastWidth = 0;
+    //double sliderVal = 1;
 
     @Override
     public String utensilWidth() {

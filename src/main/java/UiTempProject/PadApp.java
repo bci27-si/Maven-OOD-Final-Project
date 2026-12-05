@@ -41,14 +41,21 @@ public class PadApp extends Application {
         sketch.setOnAction(e -> {
 
             stage.setScene(GPad.scene);
+            GPad.SwitchCanvas();
 
-            //System.out.println("Changing Pad");
-            grid.setDisable(true);
+            // swap pads
+            grid.setSelected(true);
+            sketch.setSelected(false);
         });
 
         grid.setOnAction(e -> {
             stage.setScene(SPad.scene);
-            grid.setSelected(true);
+            SPad.SwitchCanvas();
+
+            sketch.setSelected(true);
+            grid.setSelected(false);
+
+
         });
     }
 

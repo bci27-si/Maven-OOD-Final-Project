@@ -2,28 +2,28 @@ package UiTempProject;
 
 import javafx.scene.canvas.GraphicsContext;
 
-public class PadInvoker{
+public class PadInvoker {
 
     Marking marker;
 
-// Draw command here
+    // Draw command here
     CommandInterface drawCmd;
 
     // active utensil
     UtensilFactory utensil;
 
     MyToolbar bar;
+
     // add all listeners here
-    public void connectListener(MyToolbar bar, GraphicsContext g){
+    public void connectListener(MyToolbar bar, GraphicsContext g) {
 
         this.bar = bar;
 
         marker = new Marking(g);
         drawCmd = new Draw(marker);
 
-
         //listener for pen 1
-        bar.getPen_1().setOnAction(e ->{
+        bar.getPen_1().setOnAction(e -> {
 
             // just setup the pen here
             utensil = new Pen(g);
@@ -35,7 +35,7 @@ public class PadInvoker{
 
             System.out.println("Pen1 pressed");
         });
-
+/*
         marker.valueProperty().addListener((obs, oldVal, newVal) -> {
 
             //g.setLinewidth(double lw); // default value is 1.0 SET A MAXIMUM SIZE IT GOES TO +INFINITY
@@ -43,8 +43,9 @@ public class PadInvoker{
             System.out.println("Val: " + newVal);
         });
 
+ */
 
-        bar.getPen_2().setOnAction(e ->{
+        bar.getPen_2().setOnAction(e -> {
             utensil = new Pen(g);
             utensil.makeUtensil();
 
@@ -52,7 +53,7 @@ public class PadInvoker{
             marker.setCurrentUtensil(utensil);
         });
 
-        bar.getHighlighter_1().setOnAction(e ->{
+        bar.getHighlighter_1().setOnAction(e -> {
 
             utensil = new Highlighter(g);
             utensil.makeUtensil();
@@ -61,19 +62,15 @@ public class PadInvoker{
             marker.setCurrentUtensil(utensil);
         });
 
-        bar.getHighlighter_2().setOnAction(e ->{
+        bar.getHighlighter_2().setOnAction(e -> {
             utensil = new Highlighter(g);
             utensil.makeUtensil();
 
             bar.getSlider().setValue(utensil.getWidth());
             marker.setCurrentUtensil(utensil);
         });
-
-
 
     }
-
-
 
     public void addCommand(CommandInterface cmd) {
 
@@ -89,7 +86,15 @@ public class PadInvoker{
 
         return drawCmd;
     }
-
+}
+/***
+ * marking, CommandInterface, MyToolBar objects
+ * connectListener(MyToolbar bar, GraphicsContext g ) contains listener objects for all of the toolbar
+ * addCommand() - adds command to
+ * executeCommand() - executes command sends to correct
+ *
+ *
+ */
 /*
     //=======================================
     // ui even listeners placed here for now
@@ -112,4 +117,4 @@ public class PadInvoker{
 
 
 
-}
+

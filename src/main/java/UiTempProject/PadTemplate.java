@@ -20,7 +20,7 @@ public abstract class PadTemplate {
         setPadHeight();
         createCanvas();
         applyToolbar();
-        //SwitchCanvas();
+        SwitchCanvas();
         useInput();
 
     }
