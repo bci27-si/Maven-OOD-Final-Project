@@ -27,9 +27,11 @@ public class PadInvoker {
         this.g = g;// keeping to store for utensil check so it doesnt throw errors
 
         marker = new Marking(g);
+        drawCmd = new Draw(marker,null,null);
 
         pen1 = UtensilFactory.perTool("Pen1",g);
-        pen2 = UtensilFactory.perTool("Pen1",g);
+        pen2 = UtensilFactory.perTool("Pen2",g);
+
         highlighter1 = UtensilFactory.perTool("Highlighter1",g);
         highlighter2 = UtensilFactory.perTool("Highlighter2",g);
 
@@ -92,7 +94,7 @@ public class PadInvoker {
     public void utensilCheck(){
 
         if(ActiveUtensil == null){
-            ActiveUtensil = UtensilFactory.perTool("Pen1",g);
+            ActiveUtensil = UtensilFactory.perTool("pen1",g);
             ActiveUtensil.makeUtensil();
 
             // fix slider
