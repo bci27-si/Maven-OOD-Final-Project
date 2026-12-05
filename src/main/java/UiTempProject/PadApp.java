@@ -2,7 +2,6 @@ package UiTempProject;
 
 import javafx.application.Application;
 import javafx.scene.control.Button;
-import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleButton;
 import javafx.stage.Stage;
 
@@ -31,24 +30,10 @@ public class PadApp extends Application {
         stage.show();
     }
 
-    MyToolbar t =  new MyToolbar();
-    //ToggleButton c = t.getChange_Pad();
-
-    Button Pen1 = t.getPen_1();
-    Button Pen2 = t.getPen_2();
-
-    Button Highlighter1 = t.getHighlighter_1();
-    Button Highlighter2 = t.getHighlighter_2();
-
-    Button Erase =  t.getErase();
-
-    Button Undo = t.getUndo();
-    Button Redo = t.getRedo();
-
 // methods for switching between pads on button click of the change_pad button in the ui
     public void changePad(Stage stage) {
         ToggleButton sketch = SPad.getToolbar().Change_Pad;
-        ToggleButton grid = SPad.getToolbar().Change_Pad;
+        ToggleButton grid = GPad.getToolbar().Change_Pad;
 
         SPad.displayBackground();
         GPad.displayBackground();
@@ -58,16 +43,22 @@ public class PadApp extends Application {
 
             stage.setScene(GPad.scene);
             //System.out.println("Changing Pad");
+            grid.setDisable(true);
         });
 
 
         grid.setOnAction(e -> {
             stage.setScene(SPad.scene);
+            grid.setSelected(true);
         });
     }
 
-
 }
+
+//FIXME ad if / null check to tools so they don't randomly break in the background
+// Sketch pad on bottom shows first
+
+
 
 // ("")
     // command pattern will directly connect commands to the interface.

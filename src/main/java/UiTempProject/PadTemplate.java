@@ -32,9 +32,8 @@ public abstract class PadTemplate {
     Canvas canvas = new Canvas();
     GraphicsContext gc = canvas.getGraphicsContext2D();
 
-    // create a toolbar object, and personal pane
+    // create a toolbar object, and uses personal pane (on Hbox in MyToolbar)
     MyToolbar bar = new MyToolbar();
-    Pane tb =  new Pane();
 
     // for changing canvas
     Pane ToggleLayer = new Pane();
@@ -44,8 +43,7 @@ public abstract class PadTemplate {
         canvas.setWidth(padWidth);
         canvas.setHeight(padHeight);
         ToggleLayer.getChildren().add(canvas);
-        // tb added last
-        tb.getChildren().add(bar.getTool());
+
         root.getChildren().add(ToggleLayer);
 
         invoker.connectListener(bar,gc);
@@ -53,16 +51,15 @@ public abstract class PadTemplate {
 
     public void applyToolbar(){
 
-        //FIXME modify to make sure toolbar is always over active canvas
         bar.MyBar(root, gc);
-        root.getChildren().add(tb);
+        root.getChildren().add(bar.getTool());
 
     }
 
     public void SwitchCanvas(){
         //canvas then toolbar
         ToggleLayer.toFront();
-        tb.toFront();
+        bar.getTool().toFront();
     }
 
 
