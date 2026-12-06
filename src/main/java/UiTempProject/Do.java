@@ -10,30 +10,28 @@ public class Do {
 
         if(CommandInterface.UndoList.isEmpty()){
             System.out.println("There are no commands to undo.");
+            return;
 
         }
         //adding the most recent command action
-        CommandInterface recentCmd = CommandInterface.UndoList.get(CommandInterface.UndoList.size()-1);
+        CommandInterface recentCmd = CommandInterface.UndoList.remove(CommandInterface.UndoList.size()-1);
         CommandInterface.RedoList.add(recentCmd);
 
-        //recentCmd.
+        recentCmd.execute();
+
     }
-// try restore method
-    /*
-    graphics context --> restore()
-     */
 
     public void OperationRedo() {
         if(CommandInterface.RedoList.isEmpty()){
             System.out.println("There are no commands to undo.");
-
+            return;
         }
 
         //adding the most recent command action
-        CommandInterface recentCmd = CommandInterface.RedoList.get(CommandInterface.UndoList.size()-1);
-        CommandInterface.RedoList.add(recentCmd);
+        CommandInterface recentCmd = CommandInterface.RedoList.remove(CommandInterface.RedoList.size()-1);
+        CommandInterface.UndoList.add(recentCmd);
 
-        //recentCmd.
+        recentCmd.execute();
 
     }
 

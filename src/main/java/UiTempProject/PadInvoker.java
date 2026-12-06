@@ -26,7 +26,7 @@ public class PadInvoker {
         this.g = g;// keeping to store for utensil check so it doesnt throw errors
 
         marker = new Marking(g);
-        drawCmd = new Draw(marker,null,null);
+        drawCmd = new Draw(marker);
 
         pen1 = UtensilFactory.perTool("Pen1",g);
         pen2 = UtensilFactory.perTool("Pen2",g);
@@ -117,7 +117,7 @@ public class PadInvoker {
 
         // checks every time  in order
         utensilCheck();
-        addCommand(exCmd);
+        //addCommand(exCmd);
         exCmd.execute();
 
     }
