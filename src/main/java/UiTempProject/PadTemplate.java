@@ -74,16 +74,18 @@ public abstract class PadTemplate {
 
     public void useInput(){
 
-        // utensils handled here
+        // utensils handled here, start drawing
         root.setOnMousePressed(e -> {
-            gc.beginPath();
-            gc.moveTo(e.getX(), e.getY());
-            invoker.executeCommand(invoker.drawCmd);
+            //gc.beginPath();
+            //gc.moveTo(e.getX(), e.getY());
+            invoker.beginStroke(e.getX(), e.getY());
+            //invoker.executeCommand(invoker.drawCmd);
             //gc.stroke();
         });
 
         root.setOnMouseDragged(e -> {
-            gc.lineTo(e.getX(), e.getY());
+            //gc.lineTo(e.getX(), e.getY());
+            invoker.drawCmd.addPoint(e.getX(), e.getY());
             invoker.executeCommand(invoker.drawCmd);
             //gc.stroke();
         });

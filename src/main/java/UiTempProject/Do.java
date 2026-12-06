@@ -1,10 +1,15 @@
 package UiTempProject;
 
 public class Do {
-    // logic for these commands goes here
-    public Do(){
 
+    Marking mark;
+
+    // logic for these commands goes here
+    public Do(Marking mark){
+
+        this.mark = mark;
     }
+
 
     public void OperationUndo() {
 
@@ -17,13 +22,14 @@ public class Do {
         CommandInterface recentCmd = CommandInterface.UndoList.remove(CommandInterface.UndoList.size()-1);
         CommandInterface.RedoList.add(recentCmd);
 
-        recentCmd.execute();
+        // adds the last stroke to the correct place so it can be undone
+        mark.operationRedraw(CommandInterface.UndoList);
 
     }
 
     public void OperationRedo() {
         if(CommandInterface.RedoList.isEmpty()){
-            System.out.println("There are no commands to undo.");
+            System.out.println("There are no commands to Redo.");
             return;
         }
 

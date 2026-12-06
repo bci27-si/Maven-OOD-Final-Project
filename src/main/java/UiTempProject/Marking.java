@@ -1,6 +1,7 @@
 package UiTempProject;
 
 import javafx.scene.canvas.GraphicsContext;
+import java.util.List;
 
 public class Marking {
 
@@ -16,12 +17,28 @@ public class Marking {
         mUtensil = u;
     }
 
-    public void operationDraw(){
+    public void operationDraw(List<double[]> pts, UtensilFactory tool){
 
-        mUtensil.makeUtensil();
+        tool.makeUtensil();
+
+
+        gc.beginPath();
+        gc.moveTo(pts.get(0)[0],pts.get(0)[1]);
+
+        for (double[] p : pts){
+            gc.lineTo(p[0],p[1]);
+        }
         gc.stroke();
 
         //System.out.println("operation Draw ");
+    }
+
+    // redo method but redrawing everything after being removed.
+    public void operationRedraw(List<CommandInterface> stroke){
+        gc.clearRect(0,0,gc.getCanvas().getWidth(),gc.getCanvas().getHeight());
+        for (CommandInterface c: stroke){
+            c.execute();
+        }
     }
 
     public void operationErase(){

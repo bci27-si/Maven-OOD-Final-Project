@@ -1,19 +1,11 @@
 package UiTempProject;
 
-
-import javafx.scene.image.WritableImage;
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Draw implements CommandInterface {
 
     private Marking draw;
-    //private param input;
-
-    // cnv snapshot for saving / reverting a large amount of changes
-    //WritableImage first;
-    //WritableImage last;
 
     // the tool to get activity points from
     UtensilFactory tool;
@@ -22,8 +14,7 @@ public class Draw implements CommandInterface {
     // WritableImage first, WritableImage last
     public Draw(Marking draw) {
         this.draw = draw;
-        //this.first = first;
-        //this.last = last;
+
     }
 
 
@@ -35,7 +26,7 @@ public class Draw implements CommandInterface {
         points.add(new double[]{x, y});
         //points.add(points[]{x,y});
     }
-
+    // setter for active tool
     public void setTool(UtensilFactory tool) {
         this.tool = tool;
     }
@@ -45,8 +36,8 @@ public class Draw implements CommandInterface {
 
     @Override
     public void execute() {
-
-        draw.operationDraw();
+        // uses the oints from the list, and the utensil that is active
+        draw.operationDraw(points, tool);
     }
 
 }

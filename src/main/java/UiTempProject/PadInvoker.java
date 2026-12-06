@@ -4,7 +4,10 @@ import javafx.scene.canvas.GraphicsContext;
 
 public class PadInvoker {
 
-    CommandInterface c;
+    // undo and redo
+    CommandInterface undoCmd;
+    CommandInterface redoCmd;
+
     Marking marker;
 
     // Draw command here
@@ -19,6 +22,10 @@ public class PadInvoker {
     MyToolbar bar;
     GraphicsContext g;
 
+
+    //FIXME put listeners into their own methods, split this into 3 methods, each takes a toolbar, and gc,
+    // but only one listener with switch statements for standard buttons
+
     // add all listeners here
     public void connectListener(MyToolbar bar, GraphicsContext g) {
 
@@ -27,6 +34,10 @@ public class PadInvoker {
 
         marker = new Marking(g);
         drawCmd = new Draw(marker);
+
+        Do d =  new Do(marker);
+        undoCmd = new Undo(d);
+        redoCmd = new Redo(d);
 
         pen1 = UtensilFactory.perTool("Pen1",g);
         pen2 = UtensilFactory.perTool("Pen2",g);
@@ -91,6 +102,13 @@ public class PadInvoker {
             System.out.println("Slider Final Value; " + e);
         });
 
+        bar.getUndo().setOnAction(e -> {
+            undoCmd.execute();
+        });
+
+        bar.getRedo().setOnAction(e -> {
+            redoCmd.execute();
+        });
     }
 
     public void utensilCheck(){
@@ -127,7 +145,19 @@ public class PadInvoker {
         return drawCmd;
     }
 
+    public void beginStroke(double x, double y) {
+        utensilCheck();
+        drawCmd = new Draw(marker);
+        drawCmd.setTool(ActiveUtensil);
+        drawCmd.addPoint(x, y);
 
+        addCommand(drawCmd);
+
+    }
+
+    public Draw getDrawCmd() {
+        return drawCmd;
+    }
 }
 /***
  * marking, CommandInterface, MyToolBar objects
