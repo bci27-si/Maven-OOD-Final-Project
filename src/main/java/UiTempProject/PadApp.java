@@ -9,7 +9,6 @@ public class PadApp extends Application {
     PadTemplate SPad = new SketchPad();
     PadTemplate GPad = new GridPad();
 
-
     @Override
     public void start(Stage stage) {
         //stage is the window
@@ -40,7 +39,7 @@ public class PadApp extends Application {
         sketch.setOnAction(e -> {
 
             stage.setScene(GPad.scene);
-            GPad.SwitchCanvas();
+            GPad.switchCanvas();
 
             // swap pads
             grid.setSelected(true);
@@ -49,11 +48,10 @@ public class PadApp extends Application {
 
         grid.setOnAction(e -> {
             stage.setScene(SPad.scene);
-            SPad.SwitchCanvas();
+            SPad.switchCanvas();
 
             grid.setSelected(false);
             sketch.setSelected(true);
-
         });
     }
 

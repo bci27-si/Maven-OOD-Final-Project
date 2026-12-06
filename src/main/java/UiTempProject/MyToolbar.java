@@ -1,6 +1,5 @@
 package UiTempProject;
 
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Slider;
 import javafx.scene.control.ToggleButton;
@@ -35,7 +34,7 @@ public class MyToolbar {
     //Slider
     Slider slider = new Slider();
 
-    public void MyBar(Pane root) {
+    public void myBar() {
 
         // add the tools to toolbar
         tool.getChildren().addAll(Pen_1, Pen_2, Highlighter_1, Highlighter_2, Erase, Undo, Redo);
@@ -49,7 +48,6 @@ public class MyToolbar {
         // added max and min values for the slider
         slider.setMin(1);
         slider.setMax(200);
-
     }
 // toolbar related getter methods
     public ToggleButton getChange_Pad() {
@@ -88,10 +86,8 @@ public class MyToolbar {
     public Slider getSlider() {
         // not sure how this will work with all three vals
         // either create multiple gets for overloading or two with 1 and logic ladder ( if's )
-
         return slider;
     }
-
 }
 
 

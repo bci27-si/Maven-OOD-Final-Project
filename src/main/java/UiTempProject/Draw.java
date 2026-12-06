@@ -10,13 +10,10 @@ public class Draw implements CommandInterface {
     // the tool to get activity points from
     UtensilFactory tool;
 
-
     // WritableImage first, WritableImage last
     public Draw(Marking draw) {
         this.draw = draw;
-
     }
-
 
     List<double[]> points = new ArrayList<double[]>();
 
@@ -26,11 +23,11 @@ public class Draw implements CommandInterface {
         points.add(new double[]{x, y});
         //points.add(points[]{x,y});
     }
+
     // setter for active tool
     public void setTool(UtensilFactory tool) {
         this.tool = tool;
     }
-
 
     // command for calling execute on draw
 
@@ -39,7 +36,6 @@ public class Draw implements CommandInterface {
         // uses the oints from the list, and the utensil that is active
         draw.operationDraw(points, tool);
     }
-
 }
 
 

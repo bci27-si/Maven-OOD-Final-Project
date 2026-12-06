@@ -44,7 +44,6 @@ public class Pen extends UtensilFactory {
 
         return this.transparency;//"Default Utensil Transparency: ";
     }
-
 }
 
 

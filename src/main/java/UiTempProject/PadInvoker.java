@@ -22,7 +22,6 @@ public class PadInvoker {
     MyToolbar bar;
     GraphicsContext g;
 
-
     //FIXME put listeners into their own methods, split this into 3 methods, each takes a toolbar, and gc,
     // but only one listener with switch statements for standard buttons
 
@@ -120,9 +119,7 @@ public class PadInvoker {
             // fix slider
             marker.setCurrentUtensil(ActiveUtensil);
             bar.getSlider().setValue(ActiveUtensil.getWidth());
-
         }
-
     }
 
     public void addCommand(CommandInterface cmd) {
@@ -137,12 +134,6 @@ public class PadInvoker {
         utensilCheck();
         //addCommand(exCmd);
         exCmd.execute();
-
-    }
-
-    public CommandInterface getCommand() {
-
-        return drawCmd;
     }
 
     public void beginStroke(double x, double y) {
@@ -152,7 +143,10 @@ public class PadInvoker {
         drawCmd.addPoint(x, y);
 
         addCommand(drawCmd);
+    }
 
+    public CommandInterface getCommand() {
+        return drawCmd;
     }
 
     public Draw getDrawCmd() {

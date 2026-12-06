@@ -42,26 +42,34 @@ public abstract class UtensilFactory {
         if(type.equalsIgnoreCase("Pen1")){
              return new Pen(g);
         }
+
         else if(type.equalsIgnoreCase("Pen2")){
             return new Pen(g);
         }
+
         else if(type.equalsIgnoreCase("Highlighter1")){
             return new Highlighter(g);
         }
+
         else if(type.equalsIgnoreCase("Highlighter2")){
             return new Highlighter(g);
-
         }
         // default utensil
         return new Pen(g);
-
-
     }
+
     public abstract boolean getGrad();
     public abstract double defaultWidth();
 
     public abstract double utensilWidth();
     public abstract double utensilTransparency();
+
+    //=========================
+
+    // set a default color for the utensil then override
+    public Color color(){
+        return Color.BLACK;
+    }
 
     //=========================
 
@@ -97,11 +105,6 @@ public abstract class UtensilFactory {
         gc.setGlobalAlpha(transparency);
 
         //gc.setFill(Color.TRANSPARENT);
-    }
-
-    // set a default color for the utensil then override
-    public Color color(){
-        return Color.BLACK;
     }
 
     public void useColor(){

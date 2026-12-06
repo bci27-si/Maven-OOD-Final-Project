@@ -21,7 +21,6 @@ public class Marking {
 
         tool.makeUtensil();
 
-
         gc.beginPath();
         gc.moveTo(pts.get(0)[0],pts.get(0)[1]);
 

@@ -36,7 +36,5 @@ public class SketchPad extends PadTemplate{
         // leave for testing purposes... just in case
         System.out.println("grid size: " + Scnv.getWidth()+ " x " + Scnv.getHeight());
         System.out.println("root children: " + root.getChildren());
-
     }
-
 }

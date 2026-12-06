@@ -18,9 +18,8 @@ public abstract class PadTemplate {
         setPadHeight();
         createCanvas();
         applyToolbar();
-        SwitchCanvas();
+        switchCanvas();
         useInput();
-
     }
 
     public abstract void setPadWidth();
@@ -52,19 +51,18 @@ public abstract class PadTemplate {
 
         ToggleLayer.getChildren().add(canvas);
         root.getChildren().add(ToggleLayer);
-
     }
 
     public void applyToolbar(){
 
-        bar.MyBar(root);
+        bar.myBar();
         root.getChildren().add(bar.getTool());
 
         invoker.connectListener(bar,gc);
-
     }
 
-    public void SwitchCanvas(){
+    public void switchCanvas(){
+
         //canvas then toolbar
         ToggleLayer.toFront();
         bar.getTool().toFront();
@@ -89,7 +87,6 @@ public abstract class PadTemplate {
             invoker.executeCommand(invoker.drawCmd);
             //gc.stroke();
         });
-
     }
 
 // prepping for other buttons, moving objects out of methods
@@ -105,5 +102,4 @@ public abstract class PadTemplate {
     MyToolbar getToolbar(){
         return bar;
     }
-
 }

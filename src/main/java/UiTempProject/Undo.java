@@ -9,7 +9,7 @@ public class Undo implements CommandInterface {
 
     @Override
     public void execute() {
-        u.OperationUndo();
+        u.operationUndo();
     }
 
     /**

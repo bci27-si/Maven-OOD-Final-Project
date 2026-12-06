@@ -10,7 +10,6 @@ public class Highlighter extends UtensilFactory {
         super(gc);
         // start width
         this.width = defaultWidth();
-
     }
 
     @Override
@@ -42,5 +41,4 @@ public class Highlighter extends UtensilFactory {
 
         return this.transparency;
     }
-
 }

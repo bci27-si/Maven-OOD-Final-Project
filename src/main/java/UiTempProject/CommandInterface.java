@@ -11,5 +11,4 @@ public interface CommandInterface {
     List<CommandInterface> UndoList = new ArrayList<>();
 
     List<CommandInterface> RedoList = new ArrayList<>();
-
 }

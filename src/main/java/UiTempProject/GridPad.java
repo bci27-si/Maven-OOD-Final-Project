@@ -11,12 +11,10 @@ public class GridPad extends PadTemplate {
     Canvas Gcnv =  new Canvas();
     GraphicsContext g = Gcnv.getGraphicsContext2D();
 
-
     @Override
     public void setPadWidth() {
         // sets the canvas width
         padWidth = 1200;
-
     }
     //FIXME set snap to width and height of window ?
 
@@ -61,7 +59,5 @@ public class GridPad extends PadTemplate {
 
         System.out.println("grid size: " + Gcnv.getWidth()+ " x " + Gcnv.getHeight());
         System.out.println("root children: " + root.getChildren());
-
     }
-
 }

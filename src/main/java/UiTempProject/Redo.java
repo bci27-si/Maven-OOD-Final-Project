@@ -2,7 +2,6 @@ package UiTempProject;
 
 public class Redo implements CommandInterface {
 
-
     Do r;
 
     public Redo(Do r) {
@@ -11,7 +10,7 @@ public class Redo implements CommandInterface {
 
     @Override
     public void execute() {
-        r.OperationRedo();
+        r.operationRedo();
     }
 
     /**
