@@ -13,6 +13,34 @@ public abstract class PadTemplate {
     protected int padHeight;
     protected Color padColor;
 
+    // objects for the ui layers
+    Pane root = new Pane();
+    Scene scene = new Scene(root);
+    Canvas canvas = new Canvas();
+    GraphicsContext gc = canvas.getGraphicsContext2D();
+
+    // create a toolbar object, and uses personal pane (on Hbox in MyToolbar)
+    MyToolbar bar = new MyToolbar();
+
+    // for changing canvas
+    Pane ToggleLayer = new Pane();
+
+    //
+    PadInvoker invoker = new PadInvoker();
+
+    public abstract void setPadColor();
+    public abstract void setPadWidth();
+    public abstract void setPadHeight();
+
+    MyToolbar getToolbar(){
+        return bar;
+    }
+
+    public Color getPadColor(){
+        return padColor;
+    }
+
+
     public PadTemplate() {
 
         // if a child forgets to implement this is will be its' attribute. [for security]
@@ -34,27 +62,6 @@ public abstract class PadTemplate {
         switchCanvas();
         useInput();
     }
-    public abstract void setPadColor();
-    public abstract void setPadWidth();
-    public abstract void setPadHeight();
-
-
-    public Color getPadColor(){
-        return padColor;
-    }
-
-
-    // objects for the ui layers
-    Pane root = new Pane();
-    Scene scene = new Scene(root);
-    Canvas canvas = new Canvas();
-    GraphicsContext gc = canvas.getGraphicsContext2D();
-
-    // create a toolbar object, and uses personal pane (on Hbox in MyToolbar)
-    MyToolbar bar = new MyToolbar();
-
-    // for changing canvas
-    Pane ToggleLayer = new Pane();
 
     public void createCanvas(){
 
@@ -87,14 +94,6 @@ public abstract class PadTemplate {
         bar.getTool().toFront();
     }
 
-    // when enabled draws gridlines on the child canvas ** future
-    public void drawGridLines(){
-
-    }
-
-
-    PadInvoker invoker = new PadInvoker();
-
     public void useInput(){
 
         // utensils handled here, start drawing
@@ -115,7 +114,7 @@ public abstract class PadTemplate {
     }
 
 // prepping for other buttons, moving objects out of methods
-
+/*
     Pane getLayer(){
         return ToggleLayer;
     }
@@ -123,8 +122,11 @@ public abstract class PadTemplate {
     GraphicsContext getGc(){
         return gc;
     }
+ */
+    /*
+    // when enabled draws gridlines on the child canvas ** future
+    public void drawGridLines(){
 
-    MyToolbar getToolbar(){
-        return bar;
     }
+*/
 }

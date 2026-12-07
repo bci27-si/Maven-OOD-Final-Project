@@ -13,6 +13,9 @@ public class SketchPad extends PadTemplate{
 
     }
 
+    Canvas Scnv =  new Canvas();
+    GraphicsContext g = Scnv.getGraphicsContext2D();
+
     //=====================
 
     @Override
@@ -33,9 +36,6 @@ public class SketchPad extends PadTemplate{
     }
 
     //=====================
-
-    Canvas Scnv =  new Canvas();
-    GraphicsContext g = Scnv.getGraphicsContext2D();
 
     // creates the sketch canvas version - make with [Parent objName = new child();]
     public void createCanvas(){
