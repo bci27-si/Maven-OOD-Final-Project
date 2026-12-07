@@ -13,6 +13,7 @@ public class Highlighter extends UtensilFactory {
         this.utensilCreated();
     }
 
+    // The method that creates the finished product [Highlighter]
     @Override
     public void makeUtensil() {
         useColor();
@@ -23,36 +24,42 @@ public class Highlighter extends UtensilFactory {
 
     }
 
+    // starting width of the Highlighter
     @Override
     public double defaultWidth() {
         return 15;
     }
 
-    public boolean getGrad(){
-        return true;
-    }
-
+    // color of Highlighter
     @Override
     public Color color() {
         return Color.YELLOWGREEN;
     }
 
+    // boolean for gradient , on or off
+    @Override
+    public boolean getGrad(){
+        return true;
+    }
+
+    // active width of the Highlighter
     @Override
     public double utensilWidth() {
-        gc.setLineWidth(this.width);
         // in px, scale of 100
-
+        gc.setLineWidth(this.width);
         return this.getWidth();
     }
 
+    // static Transparency of the Highlighter
     @Override
     public double utensilTransparency() {
-        // scale of 10
+        // scale of 1
         this.transparency = 0.5;
 
         return this.transparency;
     }
 
+    // printout of all the Highlighter settings
     @Override
     public void utensilCreated() {
         System.out.println(
@@ -63,6 +70,4 @@ public class Highlighter extends UtensilFactory {
                         " Utensil Gradient " + gradient()
         );
     }
-
-
 }

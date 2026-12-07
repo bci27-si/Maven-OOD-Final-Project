@@ -18,7 +18,6 @@ public abstract class UtensilFactory {
         this.gc = gc;
     }
 
-    //uses open closed principle. open to having new tools added without needing a redesign of one or more classes.
     /*
     line width - stroke attribute graphics context javafx
      */
@@ -35,33 +34,6 @@ public abstract class UtensilFactory {
     public abstract double utensilTransparency();
 
     public abstract void utensilCreated();
-
-
-    /*
-    // method for specific utensil settings
-    // used switch bc if doesn't work
-    public static UtensilFactory perTool(String type, GraphicsContext g) {
-
-        if(type.equalsIgnoreCase("Pen1")){
-             return new Pen(g);
-        }
-
-        else if(type.equalsIgnoreCase("Pen2")){
-            return new Pen(g);
-        }
-
-        else if(type.equalsIgnoreCase("Highlighter1")){
-            return new Highlighter(g);
-        }
-
-        else if(type.equalsIgnoreCase("Highlighter2")){
-            return new Highlighter(g);
-        }
-        // default utensil
-        return new Pen(g);
-    }
-
-     */
 
     //=========================
 
@@ -94,20 +66,14 @@ public abstract class UtensilFactory {
         }
 
         gc.setGlobalAlpha(transparency);
-
     }
 
     public void useColor(){
         gc.setStroke(color());
-        //return color();
     }
 
     public double getWidth(){
         return width;
-    }
-
-    public double getTransparency() {
-        return transparency;
     }
 
     // for slider to keep vals as toolbar selections differ

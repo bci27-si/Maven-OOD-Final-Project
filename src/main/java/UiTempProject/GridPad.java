@@ -14,12 +14,10 @@ public class GridPad extends PadTemplate {
 
     }
 
-    // Uses the Template classes to create the ui elements
+    // Uses the Template class to create the canvas
 
     Canvas Gcnv =  new Canvas();
     GraphicsContext g = Gcnv.getGraphicsContext2D();
-
-    //private boolean gridLines;
 
     //=====================
 
@@ -39,22 +37,6 @@ public class GridPad extends PadTemplate {
         // sets the canvas height
         padHeight = 700;
     }
-
-    /*
-    // Turns gridlines on or off ** future
-    public void setGridLines() {
-        gridLines = grid;
-    }
-
-    // adds lines to a pad
-    public void setNoteLines() {
-        noteLines = lines;
-    }
-
-    JavaFx useful methods:
-            setGridLinesVisible()
-
-     */
 
     //=====================
 
@@ -92,4 +74,20 @@ public class GridPad extends PadTemplate {
         System.out.println("grid size: " + Gcnv.getWidth()+ " x " + Gcnv.getHeight());
         System.out.println("root children: " + root.getChildren());
     }
+
+    /*
+    // Turns gridlines on or off ** future
+    public void setGridLines() {
+        gridLines = grid;
+    }
+
+    // adds lines to a pad
+    public void setNoteLines() {
+        noteLines = lines;
+    }
+
+    JavaFx useful methods:
+            setGridLinesVisible()
+
+     */
 }

@@ -13,6 +13,7 @@ public class Pen extends UtensilFactory {
         this.utensilCreated();
     }
 
+    // The method that creates the finished product [Pen]
     @Override
     public void makeUtensil() {
         useColor();
@@ -23,23 +24,25 @@ public class Pen extends UtensilFactory {
 
     }
 
-    public boolean getGrad(){
-        return false;
-    }
-
+    // starting width of the Pen
     @Override
     public double defaultWidth() {
         return 5;
     }
 
+    // color of the Pen
     @Override
     public Color color() {
         return Color.BLUE;
     }
 
-    //double lastWidth = 0;
-    //double sliderVal = 1;
+    // boolean for gradient , on or off
+    @Override
+    public boolean getGrad(){
+        return false;
+    }
 
+    // active width of the Pen
     @Override
     public double utensilWidth() {
         // in px, scale of 100
@@ -48,6 +51,7 @@ public class Pen extends UtensilFactory {
         return this.getWidth();
     }
 
+    // static Transparency of the Pen
     @Override
     public double utensilTransparency() {
         this.transparency = 1;
@@ -56,6 +60,7 @@ public class Pen extends UtensilFactory {
         return this.transparency;//"Default Utensil Transparency: ";
     }
 
+    // printout of all the Pen settings
     @Override
     public void utensilCreated() {
         System.out.println(

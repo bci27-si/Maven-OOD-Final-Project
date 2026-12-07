@@ -13,6 +13,7 @@ public class Eraser extends UtensilFactory {
         this.Color = pad.getPadColor();
     }
 
+    // The method that creates the finished product [Pen]
     @Override
     public void makeUtensil() {
         useColor();
@@ -23,31 +24,37 @@ public class Eraser extends UtensilFactory {
 
     }
 
+    // starting width of the Eraser
     @Override
     public double defaultWidth() {
         return 0;
     }
 
+    // always the color of the pad
     @Override
     public Color color() {
         return null;
     }
 
+    // boolean for gradient , on or off [only for something that maybe would be a smudge tool]
     @Override
     public boolean getGrad() {
         return false;
     }
 
+    // active width of the Eraser
     @Override
     public double utensilWidth() {
         return 0;
     }
 
+    // static Transparency of the Eraser
     @Override
     public double utensilTransparency() {
         return 0;
     }
 
+    // printout of all the Eraser settings
     @Override
     public void utensilCreated() {
         System.out.println(
