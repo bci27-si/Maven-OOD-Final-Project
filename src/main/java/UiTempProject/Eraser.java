@@ -1,15 +1,24 @@
 package UiTempProject;
 
-public class Eraser extends UtensilFactory
-{
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+
+public class Eraser extends UtensilFactory {
 
 
-    public Eraser(Marking erase)
-    {
-        super();
+    public Eraser(GraphicsContext gc, Marking erase) {
+        super(gc);
 
     }
 
+    PadTemplate pad;
+
+    private Color Color;
+
+    public Color setColor(Color c) {
+        c = pad.getPadColor();
+        return c;
+    }
 
     @Override
     public boolean getGrad() {
@@ -22,6 +31,11 @@ public class Eraser extends UtensilFactory
     }
 
     @Override
+    public Color color() {
+        return null;
+    }
+
+    @Override
     public double utensilWidth() {
         return 0;
     }
@@ -30,4 +44,24 @@ public class Eraser extends UtensilFactory
     public double utensilTransparency() {
         return 0;
     }
+
+    @Override
+    public void makeUtensil() {
+        useColor();
+        utensilWidth();
+        utensilTransparency();
+        gradient();
+        applySettings(gc);
+
+        System.out.println(
+                " Utensil: Width: " + utensilWidth() +
+                        " Transparency: " + utensilTransparency() +
+                        " Utensil Gradient " + gradient() +
+                        " Utensil Color " + color()
+        );
+    }
+
+
 }
+
+
