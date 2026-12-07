@@ -41,4 +41,20 @@ public class Highlighter extends UtensilFactory {
 
         return this.transparency;
     }
+
+    @Override
+    public void makeUtensil() {
+        useColor();
+        utensilWidth();
+        utensilTransparency();
+        gradient();
+        applySettings(gc);
+
+        System.out.println(
+                " Utensil: Width: " + utensilWidth() +
+                        " Transparency: " + utensilTransparency() +
+                        " Utensil Gradient " + gradient() +
+                        " Utensil Color " + color()
+        );
+    }
 }

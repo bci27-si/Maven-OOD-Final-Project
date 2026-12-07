@@ -6,6 +6,8 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 
+import java.security.PublicKey;
+
 // ... Factory? changed back
 public abstract class UtensilFactory {
 
@@ -24,16 +26,16 @@ public abstract class UtensilFactory {
     line width - stroke attribute graphics context javafx
      */
 
-//FIXME this is not supposed to be a template method. FACTORY IMPLEMENTATION
+    public abstract boolean getGrad();
+    public abstract double defaultWidth();
+    public abstract Color color();
 
-    public String makeUtensil(){
-        useColor();
-        utensilWidth();
-        utensilTransparency();
-        applySettings(gc);
+    public abstract double utensilWidth();
+    public abstract double utensilTransparency();
 
-        return "Utensil: Width: " + width + " Transparency: " + transparency;
-    }
+    // FACTORY IMPLEMENTATION
+// probably need to be this but in the child class
+    public abstract void makeUtensil();
 
     // method for specific utensil settings
     // used switch bc if doesn't work
@@ -58,19 +60,6 @@ public abstract class UtensilFactory {
         return new Pen(g);
     }
 
-    public abstract boolean getGrad();
-    public abstract double defaultWidth();
-
-    public abstract double utensilWidth();
-    public abstract double utensilTransparency();
-
-    //=========================
-
-    // set a default color for the utensil then override
-    public Color color(){
-        return Color.BLACK;
-    }
-
     //=========================
 
     public LinearGradient gradient(){
@@ -79,14 +68,13 @@ public abstract class UtensilFactory {
         Stop col2 = new Stop(1, color());
 
         // setup specific vars for each utensil to individually override
-        double startx = 0;
-        double starty = 0;
-        double endx = 5;
-        double endy = 5;
-        LinearGradient grad = new LinearGradient(startx,starty,endx,endy,
-                true, CycleMethod.NO_CYCLE, col1,col2);
+        double startX = 0;
+        double startY = 0;
+        double endX = 5;
+        double endY = 5;
 
-        return grad;
+        return new LinearGradient(startX,startY,endX,endY,
+                true, CycleMethod.NO_CYCLE, col1,col2);
     }
 
     public void applySettings(GraphicsContext gc){
@@ -104,11 +92,9 @@ public abstract class UtensilFactory {
 
         gc.setGlobalAlpha(transparency);
 
-        //gc.setFill(Color.TRANSPARENT);
     }
 
     public void useColor(){
-
         gc.setStroke(color());
         //return color();
     }
@@ -136,3 +122,5 @@ public abstract class UtensilFactory {
  * String utensilTransparency()
  *
  */
+
+

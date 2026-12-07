@@ -12,6 +12,22 @@ public class Pen extends UtensilFactory {
         this.width = defaultWidth();
     }
 
+    @Override
+    public void makeUtensil() {
+        useColor();
+        utensilWidth();
+        utensilTransparency();
+        gradient();
+        applySettings(gc);
+
+        System.out.println(
+                " Utensil: Width: " + utensilWidth() +
+                        " Transparency: " + utensilTransparency() +
+                        " Utensil Gradient " + gradient() +
+                        " Utensil Color " + color()
+        );
+    }
+
     public boolean getGrad(){
         return false;
     }
@@ -44,6 +60,8 @@ public class Pen extends UtensilFactory {
 
         return this.transparency;//"Default Utensil Transparency: ";
     }
+
+
 }
 
 
