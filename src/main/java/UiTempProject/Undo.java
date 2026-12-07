@@ -2,7 +2,8 @@ package UiTempProject;
 
 public class Undo implements CommandInterface {
 
-    Do u;
+    private Do u;
+
     public Undo(Do u) {
         this.u = u;
     }

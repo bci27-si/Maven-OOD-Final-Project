@@ -5,8 +5,8 @@ import java.util.List;
 
 public class Marking {
 
-    GraphicsContext gc;
-    UtensilFactory mUtensil;
+    private GraphicsContext gc;
+    private UtensilFactory mUtensil;
 
     public Marking(GraphicsContext gc){
         this.gc = gc;

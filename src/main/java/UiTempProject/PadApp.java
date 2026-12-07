@@ -7,8 +7,8 @@ import javafx.stage.Stage;
 public class PadApp extends Application {
 
     // child pad objects
-    PadTemplate SPad = new SketchPad();
-    PadTemplate GPad = new GridPad();
+    private PadTemplate SPad = new SketchPad();
+    private PadTemplate GPad = new GridPad();
 
     @Override
     public void start(Stage stage) {

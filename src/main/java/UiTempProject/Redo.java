@@ -2,7 +2,7 @@ package UiTempProject;
 
 public class Redo implements CommandInterface {
 
-    Do r;
+    private Do r;
 
     public Redo(Do r) {
         this.r = r;
