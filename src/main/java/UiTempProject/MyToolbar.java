@@ -49,6 +49,7 @@ public class MyToolbar {
         slider.setMin(1);
         slider.setMax(200);
     }
+
 // toolbar related getter methods
     public ToggleButton getChange_Pad() {
 
