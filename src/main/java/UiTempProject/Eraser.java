@@ -6,23 +6,22 @@ import javafx.scene.paint.Color;
 public class Eraser extends UtensilFactory {
 
 
+    PadTemplate pad;
+    private Color Color;
+
     public Eraser(GraphicsContext gc, Marking erase) {
         super(gc);
 
     }
 
-    PadTemplate pad;
-
-    private Color Color;
-
-    public Color setColor(Color c) {
-        c = pad.getPadColor();
-        return c;
-    }
-
     @Override
-    public boolean getGrad() {
-        return false;
+    public void makeUtensil() {
+        useColor();
+        utensilWidth();
+        utensilTransparency();
+        gradient();
+        applySettings(gc);
+
     }
 
     @Override
@@ -36,6 +35,11 @@ public class Eraser extends UtensilFactory {
     }
 
     @Override
+    public boolean getGrad() {
+        return false;
+    }
+
+    @Override
     public double utensilWidth() {
         return 0;
     }
@@ -46,19 +50,19 @@ public class Eraser extends UtensilFactory {
     }
 
     @Override
-    public void makeUtensil() {
-        useColor();
-        utensilWidth();
-        utensilTransparency();
-        gradient();
-        applySettings(gc);
-
+    public void utensilCreated() {
         System.out.println(
-                " Utensil: Width: " + utensilWidth() +
+
+                        " Utensil Color " + color() +
+                        " Utensil: Width: " + utensilWidth() +
                         " Transparency: " + utensilTransparency() +
-                        " Utensil Gradient " + gradient() +
-                        " Utensil Color " + color()
+                        " Utensil Gradient " + gradient()
         );
+    }
+
+    public Color setColor(Color c) {
+        c = pad.getPadColor();
+        return c;
     }
 
 

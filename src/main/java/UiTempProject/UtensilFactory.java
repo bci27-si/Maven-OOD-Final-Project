@@ -6,9 +6,6 @@ import javafx.scene.paint.CycleMethod;
 import javafx.scene.paint.LinearGradient;
 import javafx.scene.paint.Stop;
 
-import java.security.PublicKey;
-
-// ... Factory? changed back
 public abstract class UtensilFactory {
 
     GraphicsContext gc;
@@ -26,16 +23,18 @@ public abstract class UtensilFactory {
     line width - stroke attribute graphics context javafx
      */
 
-    public abstract boolean getGrad();
+    // FACTORY IMPLEMENTATION
+// probably need to be this but in the child class
+    public abstract void makeUtensil();
+
     public abstract double defaultWidth();
     public abstract Color color();
+    public abstract boolean getGrad();
 
     public abstract double utensilWidth();
     public abstract double utensilTransparency();
 
-    // FACTORY IMPLEMENTATION
-// probably need to be this but in the child class
-    public abstract void makeUtensil();
+    public abstract void utensilCreated();
 
     // method for specific utensil settings
     // used switch bc if doesn't work

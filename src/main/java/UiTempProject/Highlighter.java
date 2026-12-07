@@ -10,6 +10,17 @@ public class Highlighter extends UtensilFactory {
         super(gc);
         // start width
         this.width = defaultWidth();
+        this.utensilCreated();
+    }
+
+    @Override
+    public void makeUtensil() {
+        useColor();
+        utensilWidth();
+        utensilTransparency();
+        gradient();
+        applySettings(gc);
+
     }
 
     @Override
@@ -43,18 +54,15 @@ public class Highlighter extends UtensilFactory {
     }
 
     @Override
-    public void makeUtensil() {
-        useColor();
-        utensilWidth();
-        utensilTransparency();
-        gradient();
-        applySettings(gc);
-
+    public void utensilCreated() {
         System.out.println(
-                " Utensil: Width: " + utensilWidth() +
+
+                " Utensil Color " + color() +
+                        " Utensil: Width: " + utensilWidth() +
                         " Transparency: " + utensilTransparency() +
-                        " Utensil Gradient " + gradient() +
-                        " Utensil Color " + color()
+                        " Utensil Gradient " + gradient()
         );
     }
+
+
 }

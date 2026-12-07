@@ -10,6 +10,7 @@ public class Pen extends UtensilFactory {
         super(gc);
         // set starting width
         this.width = defaultWidth();
+        this.utensilCreated();
     }
 
     @Override
@@ -20,12 +21,6 @@ public class Pen extends UtensilFactory {
         gradient();
         applySettings(gc);
 
-        System.out.println(
-                " Utensil: Width: " + utensilWidth() +
-                        " Transparency: " + utensilTransparency() +
-                        " Utensil Gradient " + gradient() +
-                        " Utensil Color " + color()
-        );
     }
 
     public boolean getGrad(){
@@ -59,6 +54,17 @@ public class Pen extends UtensilFactory {
         // scale of 10
 
         return this.transparency;//"Default Utensil Transparency: ";
+    }
+
+    @Override
+    public void utensilCreated() {
+        System.out.println(
+
+                " Utensil Color " + color() +
+                        " Utensil: Width: " + utensilWidth() +
+                        " Transparency: " + utensilTransparency() +
+                        " Utensil Gradient " + gradient()
+        );
     }
 
 
