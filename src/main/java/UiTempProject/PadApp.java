@@ -6,6 +6,7 @@ import javafx.stage.Stage;
 
 public class PadApp extends Application {
 
+    // child pad objects
     PadTemplate SPad = new SketchPad();
     PadTemplate GPad = new GridPad();
 
@@ -15,17 +16,16 @@ public class PadApp extends Application {
         stage.setTitle("PAD APP");
         stage.setResizable(true);
 
+        // child canvas display
         SPad.displayBackground();
         GPad.displayBackground();
 
+        // pad toggle button call and default pad
         changePad(stage);
         stage.setScene(SPad.scene);
 
-        // switch pad
-        //stage.setScene(GPad.scene);
-
         stage.setOnCloseRequest(e ->
-                System.out.println("Logic for closing the window" + e.getEventType()));
+                System.out.println("Listener for closing the window" + e.getEventType()));
 
         stage.show();
     }
@@ -35,7 +35,7 @@ public class PadApp extends Application {
         ToggleButton sketch = SPad.getToolbar().Change_Pad;
         ToggleButton grid = GPad.getToolbar().Change_Pad;
 
-        // Action Listener
+        // Action Listener for
         sketch.setOnAction(e -> {
 
             stage.setScene(GPad.scene);

@@ -10,7 +10,7 @@ public class GridPad extends PadTemplate {
         this.setPadHeight();
         this.setPadWidth();
         this.setPadColor();
-        this.setGridLines();
+        //this.setGridLines();
 
     }
 
@@ -19,7 +19,7 @@ public class GridPad extends PadTemplate {
     Canvas Gcnv =  new Canvas();
     GraphicsContext g = Gcnv.getGraphicsContext2D();
 
-    private boolean gridLines;
+    //private boolean gridLines;
 
     //=====================
 
@@ -40,16 +40,24 @@ public class GridPad extends PadTemplate {
         padHeight = 700;
     }
 
+    /*
     // Turns gridlines on or off ** future
     public void setGridLines() {
-        gridLines = true;
+        gridLines = grid;
     }
+
+    // adds lines to a pad
+    public void setNoteLines() {
+        noteLines = lines;
+    }
+
+    JavaFx useful methods:
+            setGridLinesVisible()
+
+     */
 
     //=====================
 
-    /* JavaFx useful methods:
-            setGridLinesVisible()
-         */
     @Override
     public void createCanvas() {
         super.createCanvas();
