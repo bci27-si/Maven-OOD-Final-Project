@@ -25,7 +25,7 @@ public class PadApp extends Application {
         //stage.setScene(GPad.scene);
 
         stage.setOnCloseRequest(e ->
-                System.out.println("missing logic for closing the window" + e.getEventType()));
+                System.out.println("Logic for closing the window" + e.getEventType()));
 
         stage.show();
     }
