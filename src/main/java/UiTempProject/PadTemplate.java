@@ -4,26 +4,45 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 public abstract class PadTemplate {
 
-    // greate place to pracatice- changed to protected from private
+    // Shared variables in parent class
     protected int padWidth;
     protected int padHeight;
+    protected Color padColor;
+
+    public PadTemplate() {
+
+        // if a child forgets to implement this is will be its' attribute. [for security]
+        this.padWidth = 10;
+        this.padHeight = 10;
+        this.padColor = Color.RED;
+
+    }
 
     // template method
     public void displayBackground() {
 
         setPadWidth();
         setPadHeight();
+        setPadColor();
+
         createCanvas();
         applyToolbar();
         switchCanvas();
         useInput();
     }
-
+    public abstract void setPadColor();
     public abstract void setPadWidth();
     public abstract void setPadHeight();
+
+
+    public Color getPadColor(){
+        return padColor;
+    }
+
 
     // objects for the ui layers
     Pane root = new Pane();
@@ -67,6 +86,12 @@ public abstract class PadTemplate {
         ToggleLayer.toFront();
         bar.getTool().toFront();
     }
+
+    // when enabled draws gridlines on the child canvas ** future
+    public void drawGridLines(){
+
+    }
+
 
     PadInvoker invoker = new PadInvoker();
 

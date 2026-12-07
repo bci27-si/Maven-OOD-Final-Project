@@ -6,23 +6,47 @@ import javafx.scene.paint.Color;
 
 public class GridPad extends PadTemplate {
 
+    public GridPad() {
+        this.setPadHeight();
+        this.setPadWidth();
+        this.setPadColor();
+        this.setGridLines();
+
+    }
+
     // Uses the Template classes to create the ui elements
 
     Canvas Gcnv =  new Canvas();
     GraphicsContext g = Gcnv.getGraphicsContext2D();
+
+    private boolean gridLines;
+
+    //=====================
+
+    @Override
+    public void setPadColor() {
+        padColor = Color.LIGHTCYAN;
+    }
 
     @Override
     public void setPadWidth() {
         // sets the canvas width
         padWidth = 1200;
     }
-    //FIXME set snap to width and height of window ?
 
     @Override
     public void setPadHeight() {
         // sets the canvas height
         padHeight = 700;
     }
+
+    // Turns gridlines on or off ** future
+    public void setGridLines() {
+        gridLines = true;
+    }
+
+    //=====================
+
     /* JavaFx useful methods:
             setGridLinesVisible()
          */
@@ -36,7 +60,7 @@ public class GridPad extends PadTemplate {
         Gcnv.setWidth(padWidth);
 
         // bg MUST be ordered after size, before lines
-        g.setFill(Color.AQUA);
+        g.setFill(getPadColor());
         g.fillRect(0, 0, padWidth, padHeight);
 
         //g.setStroke(Color.BLACK);
