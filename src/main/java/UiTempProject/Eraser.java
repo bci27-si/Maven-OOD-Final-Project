@@ -5,13 +5,12 @@ import javafx.scene.paint.Color;
 
 public class Eraser extends UtensilFactory {
 
-
     PadTemplate pad;
     private Color Color;
 
-    public Eraser(GraphicsContext gc, Marking erase) {
+    public Eraser(GraphicsContext gc) {
         super(gc);
-
+        this.Color = pad.getPadColor();
     }
 
     @Override
@@ -59,13 +58,6 @@ public class Eraser extends UtensilFactory {
                         " Utensil Gradient " + gradient()
         );
     }
-
-    public Color setColor(Color c) {
-        c = pad.getPadColor();
-        return c;
-    }
-
-
 }
 
 

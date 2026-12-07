@@ -36,6 +36,8 @@ public abstract class UtensilFactory {
 
     public abstract void utensilCreated();
 
+
+    /*
     // method for specific utensil settings
     // used switch bc if doesn't work
     public static UtensilFactory perTool(String type, GraphicsContext g) {
@@ -58,6 +60,8 @@ public abstract class UtensilFactory {
         // default utensil
         return new Pen(g);
     }
+
+     */
 
     //=========================
 

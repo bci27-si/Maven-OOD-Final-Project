@@ -5,8 +5,7 @@ import javafx.scene.canvas.GraphicsContext;
 public class PadInvoker {
 
     // undo and redo
-    CommandInterface undoCmd;
-    CommandInterface redoCmd;
+    CommandInterface undoCmd, redoCmd;
 
     Marking marker;
 
@@ -38,11 +37,11 @@ public class PadInvoker {
         undoCmd = new Undo(d);
         redoCmd = new Redo(d);
 
-        pen1 = UtensilFactory.perTool("Pen1",g);
-        pen2 = UtensilFactory.perTool("Pen2",g);
+        pen1 = new Pen(g);
+        pen2 = new Pen(g);
 
-        highlighter1 = UtensilFactory.perTool("Highlighter1",g);
-        highlighter2 = UtensilFactory.perTool("Highlighter2",g);
+        highlighter1 = new Highlighter(g);
+        highlighter2 = new Highlighter(g);
 
         //listener for pen 1
         bar.getPen_1().setOnAction(e -> {
@@ -153,12 +152,11 @@ public class PadInvoker {
         return drawCmd;
     }
 }
-/***
+/**
  * marking, CommandInterface, MyToolBar objects
  * connectListener(MyToolbar bar, GraphicsContext g ) contains listener objects for all of the toolbar
  * addCommand() - adds command to
  * executeCommand() - executes command sends to correct
- *
  *
  */
 

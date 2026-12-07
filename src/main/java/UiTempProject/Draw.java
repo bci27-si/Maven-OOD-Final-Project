@@ -15,7 +15,7 @@ public class Draw implements CommandInterface {
         this.draw = draw;
     }
 
-    List<double[]> points = new ArrayList<double[]>();
+    List<double[]> points = new ArrayList<>();
 
     public void addPoint(double x, double y) {
 

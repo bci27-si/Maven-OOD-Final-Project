@@ -9,7 +9,6 @@ public class Do {
         this.mark = mark;
     }
 
-
     public void operationUndo() {
 
         if(CommandInterface.UndoList.isEmpty()){
