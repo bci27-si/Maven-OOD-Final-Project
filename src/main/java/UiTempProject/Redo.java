@@ -22,5 +22,3 @@ public class Redo implements CommandInterface {
 }
 
 
-
-
