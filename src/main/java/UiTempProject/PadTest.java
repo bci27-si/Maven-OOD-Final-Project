@@ -1,9 +1,9 @@
 package UiTempProject;
 
-import java.awt.*;
 import java.util.ArrayList;
 
 import javafx.application.Application;
+import javafx.geometry.Bounds;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.input.MouseButton;
 import javafx.event.Event;
@@ -29,6 +29,8 @@ public class PadTest extends Application {
         app = new PadApp();
         app.start(stage);
         robot = new Robot();
+        uiComponent();
+
 
     }
 
@@ -73,28 +75,53 @@ public class PadTest extends Application {
     }
 
 
+    public void mouseMove(Node node){
+        Bounds b = node.localToScreen(node.getBoundsInLocal());
+
+        robot.mouseMove(b.getMinX(), b.getMinY());
+
+    }
+
+
     // for the for loop to call for each button to click
     public void getClicks(Node node) {
 
+        mouseMove(node);
         robot.mouseClick(MouseButton.PRIMARY);
 
     }
 
+/*
     private int click;
-
 
     public void setClicks(int clicks) {
         this.click = click;
     }
+ */
 
     // draw a line before selecting any utensils
 
     // select REPEAT Draw
     public void repeatDraw() {
-        // click each button, draw a line move on
-        for (int j = 0; j < 10; j++) {
-            //move mouse, click and draw, adjust slider,click and draw, undo, redo,  select tool, repeat with each tool, toggle,
-            // second pad, repeat. break on completion, repeat.
+
+        // FIXME change to getter or whatever later
+        int pads = 2;
+
+        // get the total number of pads then -1
+        for (int i = (pads-1); ; i--) {
+            // click each button, draw a line move on
+            for (int j = uiButtons.toArray().length; !uiButtons.isEmpty(); j--) {
+                //move mouse, click and draw, adjust slider,click and draw, undo, redo,  select tool, repeat with each tool, toggle,
+                // second pad, repeat. break on completion, repeat.
+                System.out.println("Testing button: " + uiButtons.get(j));
+
+                mouseMove(uiButtons.get(j));
+                robot.mousePress(MouseButton.PRIMARY);
+
+                mouseMove(uiButtons.get(j));
+                robot.mouseRelease(MouseButton.PRIMARY);
+            }
+
 
         }
 
