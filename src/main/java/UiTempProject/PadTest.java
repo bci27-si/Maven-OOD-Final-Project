@@ -30,10 +30,10 @@ public class PadTest extends Application {
         app.start(stage);
         robot = new Robot();
         uiComponent();
+        repeatDraw();
 
 
     }
-
 
     public static void main(String[] args) {
 // run the java event simulation. apparently its built in
@@ -100,6 +100,19 @@ public class PadTest extends Application {
  */
 
     // draw a line before selecting any utensils
+    /*
+    Not selecting but drawing first (testing what ahppens if no tool is selected.
+        -->** (I already know it defaults to pen, but its a test class...)) **<--
+                - move mouse,
+                - click and draw,
+                - adjust slider,
+                - click and draw,
+                - undo,
+                - redo,
+                - select tool,
+                - repeat with each tool,
+                - toggle to second pad, repeat.
+                 */
 
     // select REPEAT Draw
     public void repeatDraw() {
@@ -111,8 +124,7 @@ public class PadTest extends Application {
         for (int i = (pads-1); ; i--) {
             // click each button, draw a line move on
             for (int j = uiButtons.toArray().length; !uiButtons.isEmpty(); j--) {
-                //move mouse, click and draw, adjust slider,click and draw, undo, redo,  select tool, repeat with each tool, toggle,
-                // second pad, repeat. break on completion, repeat.
+
                 System.out.println("Testing button: " + uiButtons.get(j));
 
                 mouseMove(uiButtons.get(j));
@@ -122,6 +134,14 @@ public class PadTest extends Application {
                 robot.mouseRelease(MouseButton.PRIMARY);
             }
 
+            /*
+            use these for events in between
+            ** uit eements NOT in List
+            * - unod
+            * - redo
+            * - slider
+            * - toggle
+             */
 
         }
 

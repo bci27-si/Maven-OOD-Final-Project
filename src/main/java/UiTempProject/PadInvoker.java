@@ -143,6 +143,12 @@ public class PadInvoker {
 
         addCommand(drawCmd);
     }
+    /*
+    public void eraseStroke(double x, double y) {
+
+    }
+
+     */
 
     public CommandInterface getCommand() {
         return drawCmd;

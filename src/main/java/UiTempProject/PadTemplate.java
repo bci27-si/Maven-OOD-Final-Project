@@ -79,10 +79,12 @@ public abstract class PadTemplate {
         root.getChildren().add(ToggleLayer);
     }
 
+    Eraser eraser;
     public void applyToolbar(){
 
         bar.myBar();
         root.getChildren().add(bar.getTool());
+        eraser.setUtensilColor();
 
         invoker.connectListener(bar,gc);
     }

@@ -40,11 +40,19 @@ public class Marking {
         }
     }
 
-    public void operationErase(){
+    public void operationErase(List<double[]> pts,UtensilFactory tool){
 
-        mUtensil.makeUtensil();
+        tool.makeUtensil();
+
+        gc.beginPath();
+        gc.moveTo(pts.get(0)[0],pts.get(0)[1]);
+
+        for (double[] p : pts){
+            gc.lineTo(p[0],p[1]);
+        }
         gc.stroke();
-        //System.out.println("operation Erase ");
+            //System.out.println("operation Erase ");
+        }
 
     }
 
@@ -55,4 +63,4 @@ public class Marking {
      * operationErase
      *
      */
-}
+
