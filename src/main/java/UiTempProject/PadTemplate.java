@@ -84,7 +84,7 @@ public abstract class PadTemplate {
 
         bar.myBar();
         root.getChildren().add(bar.getTool());
-        eraser.setUtensilColor();
+        //eraser.setUtensilColor();
 
         invoker.connectListener(bar,gc);
     }

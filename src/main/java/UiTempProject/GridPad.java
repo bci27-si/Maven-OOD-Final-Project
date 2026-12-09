@@ -16,7 +16,7 @@ public class GridPad extends PadTemplate {
 
     // Uses the Template class to create the canvas
 
-    Canvas Gcnv =  new Canvas();
+    Canvas Gcnv = new Canvas();
     GraphicsContext g = Gcnv.getGraphicsContext2D();
 
     //=====================
@@ -59,21 +59,22 @@ public class GridPad extends PadTemplate {
         // BIGGER STEPS IS BIGGER GRID SQUARES
         int step = 100;
 
-        for (double x = 0; x<=padWidth; x+=step){
+        for (double x = 0; x <= padWidth; x += step) {
             g.setLineWidth(LineWidth);
             g.strokeLine(x, 0, x, padHeight);
         }
         // .9 makes it about square... 1.7 for a 1920 *1080 screen though...
-        for (double y = 0;y <= padWidth; y+=(step*0.9)){
+        for (double y = 0; y <= padWidth; y += (step * 0.9)) {
             g.setLineWidth(LineWidth);
-            g.strokeLine(0,y,padWidth,y);
+            g.strokeLine(0, y, padWidth, y);
         }
 
         root.getChildren().add(0, Gcnv);
 
-        System.out.println("grid size: " + Gcnv.getWidth()+ " x " + Gcnv.getHeight());
+        System.out.println("grid size: " + Gcnv.getWidth() + " x " + Gcnv.getHeight());
         System.out.println("root children: " + root.getChildren());
     }
+}
 
     /*
     // Turns gridlines on or off ** future
@@ -90,4 +91,4 @@ public class GridPad extends PadTemplate {
             setGridLinesVisible()
 
      */
-}
+
